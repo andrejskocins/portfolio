@@ -154,12 +154,11 @@ textarea.ak-guestbook-in{resize:vertical;min-height:84px;display:block}
     sync();
     root.append(h('div', { class: 'ak-guestbook-form ak-guestbook-mail' },
       h('h3', { class: 'ak-guestbook-h', text: 'Sign my guestbook' }),
-      h('p', { class: 'ak-guestbook-note', text: 'There is no public list of entries yet, so this reaches me by email.' }),
       h('div', { class: 'ak-guestbook-fields' },
         h('label', { for: name.id, text: 'Your name' }), name,
         h('label', { for: msg.id, text: 'Message' }), msg),
       h('div', { class: 'ak-guestbook-actions' }, send),
-      h('p', { class: 'ak-guestbook-note' }, 'The button opens your email program with this message filled in. Nothing is sent until you send it there. No email program? Write to ',
+      h('p', { class: 'ak-guestbook-note' }, 'This opens your email program. You can also write to ',
         h('a', { href: 'mailto:' + EMAIL, text: EMAIL }), '.')));
     return { destroy() {}, focus() { name.focus({ preventScroll: true }); } };
   }

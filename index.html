@@ -133,7 +133,7 @@ legend{padding:0 4px}
 .dw:focus{outline:none}
 .dw.shut{display:none}
 .dw>.titlebar{flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
-.dw>.menubar,.dw>.statusbar{flex:none}
+.dw>.menubar{flex:none}
 .dw.inact .titlebar{background:#6e6e6e}
 .dwbody{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;position:relative}
 .appbody{background:#c0c0c0}
@@ -180,7 +180,6 @@ legend{padding:0 4px}
 .herotext{position:relative;margin:auto 0;width:60%;padding:20px clamp(16px,4cqw,64px);display:flex;flex-direction:column;gap:clamp(14px,3.6cqh,32px);pointer-events:none}
 .herotext a,.herotext button{pointer-events:auto}
 @container (max-width:760px){.herotext{width:100%}}
-.dw>.statusbar{font-size:12px}
 /* Start menu: programs list */
 .smprog{position:static}
 .smenu .progs{bottom:0;width:560px;max-width:calc(100vw - 260px);max-height:calc(100dvh - 70px);overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
@@ -268,7 +267,6 @@ legend{padding:0 4px}
 </div>
 </div>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">© 2026 Andrejs Kocins · Hand-crafted pixels · Best viewed in any browser</span></div>
 <div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
@@ -366,7 +364,6 @@ Projects
 <p style="margin: 0; font-size: 17px; font-weight: 700">{{detail.name}}</p>
 <span class="thin" style="background: #fff">{{detail.when}}</span>
 </div>
-<div style="font-size: 12px; color: #303030">Location: <b>{{detail.where}}</b></div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{detail.tags}}" as="t" hint-placeholder-count="4">
 <span class="chip">{{t}}</span>
@@ -389,7 +386,6 @@ Projects
 </div>
 </div>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">{{folderCount}} folder(s) · {{fileCount}} object(s) in this folder</span><span class="thin">1 selected</span></div>
 <div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
@@ -436,7 +432,7 @@ Projects
 <div style="font-size: 12px; color: #fff">person support team</div>
 </div>
 </div>
-<p class="prose" style="margin: 0">Worked across around ten live stores in different industries and countries, including <b>The Body Shop</b>, <b>Eagle Leather</b> and <b>Belomax</b>. I worked on every ticket <b>from start to finish</b>: picking it up in Jira, dropping into an unfamiliar codebase, building the fix or feature, and seeing it through code review and staging all the way to production, without breaking a shop that real customers were using.</p>
+<p class="prose" style="margin: 0">The stores were in different industries and countries, including <b>The Body Shop</b>, <b>Eagle Leather</b> and <b>Belomax</b>. I took every ticket <b>from start to finish</b>, in codebases that were new to me:</p>
 <div id="stepper" class="sunken stepper {{stepCls}}" style="padding: 12px; background: #dcdcdc">
 <div class="steprow">
 <span class="btn step" style="cursor: default; min-height: 34px; animation-delay: 0s">1. Choose ticket (Jira)</span>
@@ -454,13 +450,8 @@ Projects
 <sc-if value="{{playTickets}}" hint-placeholder-val="{{false}}">
 <div><button type="button" class="btn" style="font-weight: 700" onClick="{{playTickets}}">Play: ship a ticket</button></div>
 </sc-if>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
-<li>Resolved ~50 tickets, bug fixes and feature changes, each one owned end to end.</li>
-<li>Switched between codebases daily inside a 15-person support team.</li>
-<li>Kept watch over a client’s store during a major sale, and escalated issues to senior developers as they came up.</li>
-</ul>
+<p class="prose" style="margin: 0">I also kept watch over a client’s store during a major sale, and escalated issues to senior developers as they came up.</p>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">Magebit · Jun – Sep 2026</span><span class="thin">~50 ticket(s)</span></div>
 </section>
 
 <!-- child: Other experience -->
@@ -494,7 +485,6 @@ Projects
 </div>
 </div>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">3 job(s) · 2 countries</span></div>
 </section>
 
 </div>
@@ -587,16 +577,10 @@ English · Latvian · Russian · French
 <div style="font-size: 12px">Sep 2024 – present</div>
 <div><b>BSc in General Engineering</b>, Cyber Systems specialization</div>
 <div style="display: flex; align-items: center; gap: 8px">
-<span style="font-size: 12px; white-space: nowrap">Copying knowledge… year {{degYear}} of 3</span>
+<span style="font-size: 12px; white-space: nowrap">Year {{degYear}} of 3</span>
 <div class="sunken" style="flex: 1; height: 18px; overflow: hidden; padding: 2px" role="img" aria-label="Degree progress: year {{degYear}} of 3"><div class="degbar" style="width: {{degPct}}%"></div></div>
 </div>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
-<li>Algae and mussel bioreactor (ESP32 + live web dashboard)</li>
-<li>Solar-powered buoy (Arduino + solar data analysis)</li>
-<li>ESP32 web server with live sensor readings</li>
-<li>FSMD simulator in Python</li>
-</ul>
-<div><a href="#projects">Open in Projects &gt;&gt;</a></div>
+<div><a href="#projects">See the projects</a></div>
 </div>
 </fieldset>
 <fieldset>
@@ -610,7 +594,7 @@ English · Latvian · Russian · French
 <legend><b>(E:)</b> Riga State Gymnasium No. 1</legend>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 12px">Sep 2021 – Jun 2024</div>
-<div>Programming major: object-oriented programming in <b>C#</b>. Where the OOP habit started.</div>
+<div>Programming major: object-oriented programming in <b>C#</b>.</div>
 </div>
 </fieldset>
 <fieldset>
@@ -622,7 +606,6 @@ English · Latvian · Russian · French
 </fieldset>
 </div>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">4 drive(s)</span></div>
 <div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
@@ -667,13 +650,6 @@ hardware=ESP32, Arduino</div>
 <span>Phone:</span><a class="sunken" style="padding: 3px 6px" href="tel:+37125633350">+371 25633350</a>
 <span>GitHub:</span><a class="sunken" style="padding: 3px 6px; overflow-wrap: anywhere" href="https://github.com/andrejskocins" target="_blank" rel="noopener">github.com/andrejskocins</a>
 <span>LinkedIn:</span><a class="sunken" style="padding: 3px 6px; overflow-wrap: anywhere" href="https://linkedin.com/in/andrejs-kocins" target="_blank" rel="noopener">linkedin.com/in/andrejs-kocins</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center">
-<span>You are visitor No.</span>
-<span class="pix" style="background: #000; color: #ff3b3b; font-size: 26px; padding: 0 8px; letter-spacing: 4px; line-height: 1.2">000001</span>
-</div>
-<p style="margin: 0; text-align: center; font-size: 12px; color: #303030">(the counter is broken; it’s always you)</p>
 </div>
 </div>
 <sc-if value="{{gbForm}}" hint-placeholder-val="{{false}}">
@@ -720,7 +696,6 @@ hardware=ESP32, Arduino</div>
 </sc-for>
 </div>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">{{w.count}} object(s)</span></div>
 <div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 </sc-for>
@@ -862,15 +837,15 @@ const PROJECTS = {
   auction: { file: 'Auction_Site.py', color: '#ff9a3c', name: 'eBay-style marketplace', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
     tags: ['Python', 'Django', 'HTML', 'CSS'],
     blurb: 'An online auction marketplace where users list items and bid on each other’s listings.',
-    points: ['Bidding on listings.', 'Personal watchlists to keep track of items.', 'Full-stack: Django back end with database models, server-rendered pages.'], url: 'https://github.com/andrejskocins/cs50-project2-commerce', demo: { app: 'gallery', args: { project: 'auction' } } },
+    points: ['Personal watchlists to keep track of items.', 'Full-stack: Django back end with database models, server-rendered pages.'], url: 'https://github.com/andrejskocins/cs50-project2-commerce', demo: { app: 'gallery', args: { project: 'auction' } } },
   mail: { file: 'Mail_Client.js', color: '#6fd3ff', name: 'Gmail-style email client', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
     tags: ['JavaScript', 'Python', 'Django', 'HTML', 'CSS'],
-    blurb: 'A single-page email client in the style of Gmail.',
+    blurb: 'A single-page app for sending, reading and archiving mail.',
     points: ['Asynchronous sending: mail goes out without reloading the page.', 'JavaScript front end talking to a Django API.'], url: 'https://github.com/andrejskocins/cs50-project3-mail', demo: { app: 'gallery', args: { project: 'mail' } } },
   social: { file: 'Social_Network.py', color: '#ff7fd0', name: 'Twitter-style social network', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
     tags: ['Python', 'Django', 'JavaScript'],
-    blurb: 'A small social network in the style of Twitter.',
-    points: ['Follow other users.', 'Like posts.', 'Django back end with JavaScript on the front end.'], url: 'https://github.com/andrejskocins/cs50-project4-network', demo: { app: 'gallery', args: { project: 'social' } } },
+    blurb: 'Users post, follow each other and like posts.',
+    points: ['Django back end with JavaScript on the front end.'], url: 'https://github.com/andrejskocins/cs50-project4-network', demo: { app: 'gallery', args: { project: 'social' } } },
   bioreactor: { file: 'Bioreactor_DB4.py', color: '#7fd1b9', name: 'Algae and mussel bioreactor', where: 'Technical University of Denmark', when: 'Design Build 4 · Jun 2026',
     tags: ['ESP32', 'MicroPython', 'Flask', 'MQTT', 'Control systems'],
     blurb: 'Two connected tanks where algae and mussels live together. The algae feed the mussels and take up what the mussels excrete.',
@@ -878,15 +853,15 @@ const PROJECTS = {
   buoy: { file: 'Solar_Buoy.ino', color: '#9fe29f', name: 'Solar-powered buoy', where: 'Technical University of Denmark', when: 'DTU coursework',
     tags: ['Arduino', 'Embedded', 'Data analysis'],
     blurb: 'Designed an energy-efficient buoy that runs on solar power.',
-    points: ['Analysed solar data to size the energy budget.', 'Arduino-based electronics.', 'Designed for energy efficiency end to end.'], demo: { app: 'buoy' } },
+    points: ['Analysed solar data to size the energy budget.'], demo: { app: 'buoy' } },
   esp32: { file: 'ESP32_Server.py', color: '#c0a0ff', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework',
     tags: ['ESP32', 'MicroPython', 'Embedded', 'Web'],
     blurb: 'A web server running on an ESP32 microcontroller.',
-    points: ['See live pin and sensor readings in a browser.', 'Bridges embedded hardware and the web.'], url: 'https://github.com/andrejskocins/esp32-web-server', demo: { app: 'esp32' } },
+    points: ['See live pin and sensor readings in a browser.'], url: 'https://github.com/andrejskocins/esp32-web-server', demo: { app: 'esp32' } },
   fsmd: { file: 'FSMD_Sim.py', color: '#e0e0e0', name: 'FSMD simulator', where: 'Technical University of Denmark', when: 'DTU coursework',
     tags: ['Python', 'XML'],
     blurb: 'A simulator for FSMDs (finite state machines with datapath), the model behind a lot of digital hardware design.',
-    points: ['Written in Python.', 'Machines are described in XML configuration files.'], url: 'https://github.com/andrejskocins/fsmd-simulator', demo: { app: 'fsmd' } },
+    points: ['Machines are described in XML configuration files.'], url: 'https://github.com/andrejskocins/fsmd-simulator', demo: { app: 'fsmd' } },
   game1: { file: '[GAME_1].exe', color: '#ff4fb8', name: '[YOUR GAME TITLE]', where: '[ENGINE / TOOLS]', when: '[YEAR]',
     tags: ['[ENGINE]', '[LANGUAGE]', '[GENRE]'],
     blurb: '[One or two lines about the game: what it is, what makes it fun, what you learned building it.]',
@@ -898,9 +873,9 @@ const PROJECTS = {
 };
 const FOLDERS = [
   { id: 'deloitte', name: 'Consultant_Matching', label: 'Consultant Matching', color: '#ffd84a', sub: 'Deloitte Denmark · Mar – May 2026',
-    intro: 'My biggest project so far: a real system built for Deloitte Denmark to match client requests with the right consultants.', files: ['deloitte'] },
+    intro: 'My biggest project so far.', files: ['deloitte'] },
   { id: 'cs50', name: 'Harvard_CS50', label: 'Harvard CS50 Web', color: '#ff9a3c', sub: 'CS50’s Web Programming · Sep – Dec 2025',
-    intro: 'Harvard’s CS50 Web Programming with Python and JavaScript. Three full-stack apps, each modelled on a site everyone knows. Code is on GitHub.', files: ['auction', 'mail', 'social'] },
+    intro: 'Harvard’s CS50 Web Programming with Python and JavaScript. Three full-stack apps, each modelled on a site everyone knows.', files: ['auction', 'mail', 'social'] },
   { id: 'dtu', name: 'University', label: 'University projects', color: '#9fe29f', sub: 'Technical University of Denmark · 2024 – now',
     intro: 'Coursework from my Cyber Systems degree at DTU, where software meets hardware.', files: ['bioreactor', 'buoy', 'esp32', 'fsmd'] },
   { id: 'games', name: 'Games', label: 'Games', color: '#ff4fb8', sub: 'Side quests',
@@ -1724,7 +1699,7 @@ class Component extends DCLogic {
     const usable = (id) => !st.broken[id] && !(phone && id === 'title');
     const iconList = (ids) => ids.filter(usable).map((id) => ({ id, title: this.defs[id].title, short: this.defs[id].short, icon: svg(id, 32), cls: st.icon === id ? 'sel' : '' }));
     const desktopIcons = iconList(DESK_ICONS);
-    const folderWins = DESK_FOLDERS.map((f) => { const items = iconList(this.inside[f.id]); return { ...view(f.id), items, count: items.length }; });
+    const folderWins = DESK_FOLDERS.map((f) => ({ ...view(f.id), items: iconList(this.inside[f.id]) }));
     const progGroups = this.groups.map((g) => ({ name: g.name, items: g.ids.filter(usable).map((id) => ({ short: this.defs[id].short, icon: svg(id, 20), go: () => this.open(id) })) }));
     // The taskbar has one button per open window; the focused window is the pressed one.
     const taskWins = Object.keys(st.wins).filter((id) => st.wins[id].open && usable(id)).sort((a, b) => st.wins[a].seq - st.wins[b].seq).map((id) => {
@@ -1811,7 +1786,7 @@ class Component extends DCLogic {
       gbForm: !guestbook,
       degYear, degPct,
       onExchange: d < new Date(2027, 0, 1),
-      folders, folder, files, fileCount: files.length, folderCount: FOLDERS.length, detail, skillGroups, clock, mailHref,
+      folders, folder, files, detail, skillGroups, clock, mailHref,
       gbName: st.gbName,
       gbMsg: st.gbMsg,
       setName: (e) => this.setState({ gbName: e.target.value }),

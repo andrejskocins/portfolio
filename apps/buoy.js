@@ -550,7 +550,6 @@
     '.B-gyro{display:flex;gap:10px;align-items:center}',
     '.B-gyro canvas{flex:none;width:112px;height:112px;image-rendering:pixelated}',
     '.B-gyro .B-tab{flex:1}',
-    '.B-hint{margin:4px 0 0;font-size:12px}',
     '.B-charts{display:grid;gap:4px 8px;order:1}',
     '.B-charts p{display:flex;justify-content:space-between;gap:8px;margin:0 0 1px;font-size:12px}',
     '.B-charts canvas{display:block;width:100%;height:56px;image-rendering:pixelated;border:1px solid;border-color:#808080 #fff #fff #808080}',
@@ -618,9 +617,7 @@
             h('div', null, h('p', null, h('span', null, 'Battery, last 3 days'), h('span', null, '0 to 100%')), c2))),
         h('div.~right', null,
           h('fieldset', null, h('legend', null, 'Power'), h('table.~tab', null, tb), bar),
-          h('fieldset', null, h('legend', null, 'Gyroscope'), h('div.~gyro', null, dial, h('table.~tab', null, gb)),
-            h('p.~hint', null, 'Roll + is right side down, pitch + is front up. Click the buoy to push it.')),
-          h('p.~hint', null, 'A day passes in 10 seconds. The waves and the gyroscope run in real time.'))));
+          h('fieldset', null, h('legend', null, 'Gyroscope'), h('div.~gyro', null, dial, h('table.~tab', null, gb))))));
     el.append(root);
     var scene = createScene(cv), dctx = dial.getContext('2d');
 

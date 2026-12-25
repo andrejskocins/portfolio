@@ -634,7 +634,7 @@
       Object.keys(outs).forEach(k => { outs[k].textContent = pct(sh[k]) + '%'; sliders[k].setAttribute('aria-valuetext', pct(sh[k]) + '% of the score'); });
       sliders.skills.disabled = !useSkills;
       weightHint.textContent = !useSkills ? 'No skills were found in the request, so skills are left out of the score.'
-        : weights.skills + weights.experience + weights.availability === 0 ? 'Everything is at zero, so all three count equally.' : 'Move a slider and the shortlist re-ranks.';
+        : weights.skills + weights.experience + weights.availability === 0 ? 'Everything is at zero, so all three count equally.' : '';
     }
 
     function drawRequest(req) {
@@ -718,7 +718,7 @@
         showMessage(...notes);
         const all = rank(result, weights).rows; open.add(all[0].p.id);
         listHint.textContent = all.length < 5 ? 'Only ' + all.length + ' of ' + PEOPLE.length + ' people have something relevant to offer.'
-          : 'Best 5 of ' + PEOPLE.length + ' consultants.' + (result.useSkills && all.slice(0, 5).some(a => a.cover !== null && a.cover < WEAK) ? ' The last ones are weak matches that fill up the list.' : '');
+          : 'Best 5 of ' + PEOPLE.length + ' consultants.';
         draw(false); if (!first) play('ding');
       } else {
         const lines = result.status === 'empty' ? ['Write a request first, or pick one of the samples.']

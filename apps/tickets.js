@@ -606,12 +606,11 @@
       show(-1, [
         h('h3', '', 'Take three tickets from the board to production'),
         h('p', '!prose', 'Something in the shop is broken. Pick a ticket, find the bug, answer a review comment, choose what to test, then release it and see if the shop stays up.'),
-        h('p', '!prose', 'You do not need to know how to code: there are hints, and every answer is explained. There is no timer.'),
+        h('p', '!prose', 'You do not need to know how to code: there are hints, and every answer is explained.'),
         h('div', 'row', [
           h('button', '!btn', h('b', '', 'Start'), { type: 'button', 'data-key': 1, onclick: start }),
           h('span', '', best ? 'Best score: ' + best : 'About two minutes')
-        ]),
-        h('p', 'small', 'Keyboard: Tab or arrow keys to move, Enter to choose, number keys to pick an answer.')
+        ])
       ], quiet);
     }
 

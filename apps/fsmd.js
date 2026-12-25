@@ -641,7 +641,7 @@
     } }, tabs);
 
     var root = el('div', { 'class': 'ak-fsmd-root' + (call('reduced') ? ' ak-fsmd-calm' : '') }, [el('div', { 'class': 'ak-fsmd-wrap' }, [
-      el('p', { 'class': 'ak-fsmd-lead' }, [el('strong', { text: 'Watch a tiny chip solve a problem, one clock tick at a time.' }), ' Press Step: the yellow state runs, its registers change, and a red arrow leads to the next state.']),
+      el('p', { 'class': 'ak-fsmd-lead' }, [el('strong', { text: 'Watch a tiny chip solve a problem, one clock tick at a time.' })]),
       el('div', { 'class': 'ak-fsmd-row ak-fsmd-bar' }, [tablist, el('label', {}, ['Machine', pickSel])]), simPanel, xmlPanel])]);
     host.append(root);
 
