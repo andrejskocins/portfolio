@@ -1031,7 +1031,6 @@ class Component extends DCLogic {
       const id = a.getAttribute('href').slice(1);
       if (!this.known(id)) return;
       e.preventDefault();
-      if (!this.state.phone) history.replaceState(history.state, '', '#' + id);
       this.open(id);
     };
     // A vertical mouse wheel over the taskbar scrolls its buttons sideways (it has no visible scrollbar).
@@ -1045,7 +1044,7 @@ class Component extends DCLogic {
       const st = history.state;
       if (this.state.phone && st && typeof st.akDepth === 'number') return; // our own entry, see handlePop
       const id = location.hash.slice(1);
-      if (this.desk && this.known(id)) this.open(id);
+      if (this.desk && this.known(id)) { this.open(id); this.dropHash(); }
     };
     this.onPop = (e) => this.handlePop(e.state);
     this.onResize = () => this.handleResize();
@@ -1192,8 +1191,13 @@ class Component extends DCLogic {
     }
     this.play('boot');
     const id = location.hash.slice(1);
-    if (this.known(id)) this.open(id);
+    if (this.known(id)) { this.open(id); this.dropHash(); }
     else this.histSync();
+  }
+  // A link such as #matcher opens that window once; without this, every refresh would open it
+  // again. Phones keep the hash, because there it belongs to the Back button (see histSync).
+  dropHash() {
+    if (!this.state.phone) history.replaceState(history.state, '', location.pathname + location.search);
   }
   stopDesktop() {
     Object.keys(this.inst).forEach((id) => this.unmountApp(id));
