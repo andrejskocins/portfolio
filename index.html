@@ -1322,13 +1322,14 @@ class Component extends DCLogic {
     el.style.height = 'auto';
     return Math.ceil(el.offsetHeight);
   }
-  // First position of a window: cascaded, starting right of the icons.
+  // First position of a window: cascaded down and left from the right edge, so the name and
+  // the hero buttons on the left stay visible for as long as the window's width allows.
   place(id, el) {
     if (id === 'title') { this.geo.title = this.heroGeo(); return; }
     const W = this.desk.clientWidth, H = this.desk.clientHeight, d = this.defs[id];
     const w = Math.min(d.w, W - 8), h = Math.min(d.h || this.natural(el, w), H - 8);
     const n = this.casc++ % 7;
-    this.geo[id] = { w, h, x: clamp(this.iconsEdge() + 32 + n * 30, 4, Math.max(4, W - w - 4)), y: clamp(16 + n * 30, 4, Math.max(4, H - h - 4)) };
+    this.geo[id] = { w, h, x: clamp(W - w - 20 - n * 30, Math.min(this.iconsEdge() + 8, Math.max(4, W - w - 4)), Math.max(4, W - w - 4)), y: clamp(16 + n * 30, 4, Math.max(4, H - h - 4)) };
   }
   heroGeo() {
     const W = this.desk.clientWidth, H = this.desk.clientHeight;
