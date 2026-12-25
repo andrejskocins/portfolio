@@ -302,7 +302,8 @@ legend{padding:0 4px}
 </div>
 </div>
 <div class="sunken" style="padding: 12px 14px; align-self: flex-start; max-width: 100%">
-<p class="prose" style="margin: 0">Third-year DTU engineering student (Cyber Systems) who spent this summer keeping live Magento stores alive at <b>Magebit</b>, and built an NLP-based consultant-matching system for <b>Deloitte</b>. I like code that touches the real world: from web shops with real customers to ESP32 boards and a solar-powered buoy.</p>
+<p class="prose" style="margin: 0">Welcome to my corner of the internet. Please have a look around: my projects and work history are in the icons, and a few of the things I’ve built <a href="#demos">actually run</a>.</p>
+<p class="prose" style="margin: 10px 0 0">There is a bit <a href="#me">about me</a> in one folder and some <a href="#extras">games</a> in another. {{openVerb}} anything that looks interesting. You can’t break it.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <a class="btn" href="mailto:kocins.andrejs@gmail.com" style="font-weight: 700">Hire me!</a>
@@ -965,8 +966,6 @@ const DESK_FOLDERS = [
 const DESK_ICONS = ['title', 'projects', 'work', 'matcher', 'contact', 'demos', 'me', 'extras'];
 // Windows that live inside another window.
 const CHILD_OF = { job: 'work', other: 'work' };
-// Opening height of the buoy window: enough for its whole animated scene.
-const BUOY_MIN_H = 345;
 const EMAIL = 'kocins.andrejs@gmail.com';
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const isPhone = () => window.innerWidth < 700;
@@ -1192,7 +1191,6 @@ class Component extends DCLogic {
   firstWindows(phone) {
     const wins = { title: { open: true, z: 1, seq: 1 } };
     if (!phone) {
-      if (this.hasApp('buoy')) wins.buoy = { open: true, z: 2, seq: 3 };
       wins.welcome = { open: true, z: 3, seq: 2 };
     }
     return { wins, foc: phone ? null : 'welcome', icon: null };
@@ -1385,32 +1383,21 @@ class Component extends DCLogic {
     const x = W < 900 ? 8 : this.iconsEdge() + 8;
     return { x, y: 8, w: W - x - 8, h: H - 16, auto: true };
   }
-  // The hero fills the desktop beside the icons. The live buoy and Welcome go over its empty
-  // right side: below the Big Dipper if there is room, over it if not. On short screens
-  // Welcome stands alone and the buoy starts minimised; on narrow ones both do.
+  // The hero fills the desktop beside the icons. Welcome goes over its empty right side;
+  // if that space is too small it starts minimised instead.
   arrange(first) {
     const W = this.desk.clientWidth, H = this.desk.clientHeight, g = this.geo;
     if (!g.title || g.title.auto) g.title = this.heroGeo();
-    const t = g.title, idle = (id) => !g[id] || g[id].auto;
-    if (!idle('buoy') || !idle('welcome')) return;
-    const x = Math.round(t.x + t.w * 0.6) + 12, w = W - x - 20, bottom = H - 32, gap = 8;
-    const sky = Math.round(76 + clamp(t.w * 0.03, 20, 36) + clamp(t.w * 0.24, 150, 320) * 0.375);
-    const tuck = (ids) => {
-      const wins = { ...this.state.wins }, foc = this.state.foc;
-      ids.forEach((id) => {
-        if (first || (g[id] && wins[id].open)) wins[id] = { ...wins[id], min: true };
-        delete g[id];
-      });
-      this.setState({ wins, foc: ids.includes(foc) ? 'title' : foc });
-    };
-    if (w < 320) { tuck(['buoy', 'welcome']); return; }
+    if (g.welcome && !g.welcome.auto) return;
+    const t = g.title, x = Math.round(t.x + t.w * 0.6) + 12, w = W - x - 20, bottom = H - 32;
     const el = byId('welcome');
-    if (!shown(el)) return;
-    const wh = this.natural(el, w), y = Math.min(sky, bottom - wh - gap - BUOY_MIN_H);
-    if (bottom - wh < 16) { tuck(['buoy', 'welcome']); return; }
-    g.welcome = { x, y: bottom - wh, w, h: wh, auto: true };
-    if (y < 8) { tuck(['buoy']); return; }
-    g.buoy = { x, y, w, h: bottom - wh - gap - y, auto: true };
+    if (w >= 320 && !shown(el)) return;
+    const h = w >= 320 ? this.natural(el, w) : 0;
+    if (h && bottom - h >= 16) { g.welcome = { x, y: bottom - h, w, h, auto: true }; return; }
+    const wins = { ...this.state.wins }, foc = this.state.foc;
+    if (first || (g.welcome && wins.welcome.open)) wins.welcome = { ...wins.welcome, min: true };
+    delete g.welcome;
+    this.setState({ wins, foc: foc === 'welcome' ? 'title' : foc });
   }
   handleResize() {
     const phone = isPhone();
@@ -1813,6 +1800,7 @@ class Component extends DCLogic {
       skipBoot: () => this.finishBoot(),
       deskCls: phone ? 'phone' : '',
       skyCls: st.sky ? 'hassky' : '',
+      openVerb: phone ? 'Tap' : 'Double-click',
       win, appWins, folderWins, desktopIcons, progGroups, taskWins,
       // Path or URL to a 140×160 portrait (e.g. './photo.jpg'). Empty = the photo box is hidden.
       photoBg: PHOTO ? 'url("' + PHOTO + '")' : 'none',
