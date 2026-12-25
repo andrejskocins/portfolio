@@ -1,0 +1,26 @@
+name = "portfolio-guestbook"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Entries wait for approval unless AUTO_APPROVE is exactly "true".
+# Origins are matched exactly: scheme, host and port, no trailing slash, comma separated.
+[vars]
+AUTO_APPROVE = "false"
+ALLOWED_ORIGINS = "https://andrejskocins.github.io,http://localhost:8765"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-guestbook"
+database_id = "PASTE_DATABASE_ID_HERE"
+
+# Hourly clean-up of expired spam-limit hashes.
+[triggers]
+crons = ["17 * * * *"]
+
+# Request logs can contain visitor details, so they stay off.
+[observability]
+enabled = false
+
+# Secrets are NOT stored here. Set them with: npx.cmd wrangler secret put NAME
+#   ADMIN_TOKEN  approves and deletes entries
+#   HASH_SECRET  salts the IP hash and signs the form token
