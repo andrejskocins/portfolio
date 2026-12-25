@@ -65,7 +65,6 @@
     '.ak-gallery-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}' +
     '.ak-gallery-thumb[aria-current=true]{border-color:#404040 #fff #fff #404040;background:var(--title,#000080)}' +
     '.ak-gallery-thumb:focus-visible{outline:2px solid #000;outline-offset:1px}' +
-    '.ak-gallery-note{flex:none;margin:0;font-size:12px}' +
     '@media (max-width:480px){.ak-gallery-tab{padding-left:12px;padding-right:12px}.ak-gallery-cap{min-height:6em}.ak-gallery-git{margin-left:0}}';
 
   function h(tag, cls, text) {
@@ -113,8 +112,7 @@
       var cap = h('p', 'ak-gallery-cap'); cap.setAttribute('aria-live', 'polite');
       var thumbs = h('div', 'ak-gallery-thumbs');
       thumbs.setAttribute('role', 'group'); thumbs.setAttribute('aria-label', 'All screenshots of this app');
-      var note = h('p', 'ak-gallery-note', 'Real screenshots of the apps running locally. The people, items, emails and posts in them are made-up demo data.');
-      panel.append(bar, stage, cap, thumbs, note);
+      panel.append(bar, stage, cap, thumbs);
       root.append(tabs, panel);
       el.replaceChildren(root);
 

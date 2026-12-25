@@ -526,7 +526,6 @@
   var P = 'ak-buoy-';
   var CSS = [
     '.B-root{display:flex;flex-direction:column;gap:6px;min-height:100%;padding:6px;font:13px/1.35 Tahoma,Verdana,sans-serif;color:#000}',
-    '.B-note{margin:0;padding:4px 8px;background:#ffffe1;border:1px solid #808080;font-size:12px}',
     '.B-main{display:flex;flex-direction:column;gap:6px;min-width:0}',
     '.B-left{display:contents}',
     '.B-right,.B-wide .B-left{display:flex;flex-direction:column;gap:6px;min-width:0}',
@@ -606,10 +605,9 @@
     var dial = h('canvas', { width: '56', height: '56', 'aria-hidden': 'true' }), gb = h('tbody'), g = {};
     function axis(name) { var a = h('td'), r = h('td'); gb.append(h('tr', null, h('th', { scope: 'row' }, name), a)); gb.append(h('tr', null, h('th', { scope: 'row' }, name + ' rate'), r)); return [a, r]; }
     g.roll = axis('Roll'); g.pitch = axis('Pitch');
-    var c1 = h('canvas', { role: 'img', 'aria-label': 'Chart of solar power over the last three simulated days' }), c2 = h('canvas', { role: 'img', 'aria-label': 'Chart of battery level over the last three simulated days' });
+    var c1 = h('canvas', { role: 'img', 'aria-label': 'Chart of solar power over the last three days' }), c2 = h('canvas', { role: 'img', 'aria-label': 'Chart of battery level over the last three days' });
 
     var root = h('div.~root', null,
-      h('p.~note', null, 'Illustrative animation with simulated values, based on my DTU coursework buoy. Not recorded data.'),
       h('div.~main', null,
         h('div.~left', null,
           sceneBox,

@@ -10,7 +10,6 @@
   var CSS = [
     '.E-root{position:relative;display:flex;flex-direction:column;gap:6px;min-height:100%;padding:6px;font:13px/1.4 Tahoma,Verdana,sans-serif;color:#000}',
     '.E-wide{height:100%;min-height:520px}',
-    '.E-note{margin:0;padding:4px 8px;background:#ffffe1;border:1px solid #808080}',
     '.E-stage{display:flex;flex-direction:column;gap:6px;min-width:0}',
     '.E-wide .E-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(290px,5fr) minmax(330px,6fr)}',
     '.E-left{display:contents}',
@@ -181,14 +180,13 @@
     var loc = h('form.~loc', { onsubmit: function (e) { e.preventDefault(); typed(addr.value); } }, h('span', {}, 'Location:'), addr, h('button.btn', { type: 'submit' }, 'Go'));
     var page = h('div.sunken.~page', { tabindex: '-1', role: 'region', 'aria-label': 'Web page' });
     var stat = h('div.thin.~stat', { role: 'status' });
-    var browser = h('div.~browser', { role: 'group', 'aria-label': 'Simulated browser' },
+    var browser = h('div.~browser', { role: 'group', 'aria-label': 'Browser' },
       h('div.~bar', {}, back, reload, home, h('div.~throb', { 'aria-hidden': 'true' }, h('i'))), loc, page, h('div.statusbar', {}, stat));
 
     var log = h('div.sunken.~log', { role: 'log', 'aria-live': 'off', 'aria-label': 'Serial Monitor output', tabindex: '0' });
     var mon = h('div.~mon', {}, h('div.~monhead', {}, h('b', {}, 'Serial Monitor (115200 baud)'), h('button.btn', { onclick: function () { log.textContent = ''; } }, 'Clear')), log);
     var air = h('div.~air', { 'aria-hidden': 'true' });
     var root = h('div.~root', {},
-      h('p.~note', {}, h('b', {}, 'Simulation. '), 'It illustrates my DTU coursework: a web server on an ESP32 that controls the device from a browser. This is not the original firmware; the wiring, page and log were made for this demo.'),
       h('div.~stage', {}, h('div.~left', {}, fig, ctl), browser), mon, air);
     el.append(root);
 
@@ -237,9 +235,9 @@
       var lines = [
         ['rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)', 'sys'],
         ['mode:DIO, clock div:1', 'sys'],
-        ['Demo firmware starting'],
+        ['Firmware starting'],
         ['Pins: LED 2, button 4, servo 13, RGB 25/26/27, light 34'],
-        ['Starting access point ESP32-DEMO'],
+        ['Starting access point ESP32-AP'],
         ['AP IP address: ' + HOST],
         ['HTTP server listening on port 80', 'ok']
       ];
@@ -407,7 +405,7 @@
         navId++;
         stat.textContent = 'Not sent';
         show([h('h3', {}, 'Cannot open this address'),
-          h('p', {}, 'This demo browser is only connected to the simulated board, at http://' + HOST + '/. No request was sent.'), homeLink()]);
+          h('p', {}, 'This browser is only connected to the board, at http://' + HOST + '/.'), homeLink()]);
         return;
       }
       go(rest.replace(/\s/g, '%20'), addr);

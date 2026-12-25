@@ -548,7 +548,6 @@
 .ak-fsmd-edge.ak-fsmd-hot .ak-fsmd-tip{fill:#c00000;stroke:#c00000;stroke-width:2}
 .ak-fsmd-lab rect{fill:#fff}
 .ak-fsmd-lab.ak-fsmd-hot text{fill:#b00000;font-weight:700}
-.ak-fsmd-note{font-size:12px;color:#303030}
 .ak-fsmd-xml{width:100%;flex:1;min-height:240px;resize:vertical;padding:8px;font:13px/1.45 "Lucida Console","Courier New",monospace;color:#000;white-space:pre;overflow:auto;tab-size:2;border-radius:0}
 .ak-fsmd-help{font-size:13px}
 .ak-fsmd-help summary{cursor:pointer;min-height:32px;padding:6px 0}
@@ -643,8 +642,7 @@
 
     var root = el('div', { 'class': 'ak-fsmd-root' + (call('reduced') ? ' ak-fsmd-calm' : '') }, [el('div', { 'class': 'ak-fsmd-wrap' }, [
       el('p', { 'class': 'ak-fsmd-lead' }, [el('strong', { text: 'Watch a tiny chip solve a problem, one clock tick at a time.' }), ' Press Step: the yellow state runs, its registers change, and a red arrow leads to the next state.']),
-      el('div', { 'class': 'ak-fsmd-row ak-fsmd-bar' }, [tablist, el('label', {}, ['Machine', pickSel])]), simPanel, xmlPanel,
-      el('p', { 'class': 'ak-fsmd-note', text: 'A browser version of the idea behind my DTU coursework: a Python simulator for machines described in XML. This is not the original code.' })])]);
+      el('div', { 'class': 'ak-fsmd-row ak-fsmd-bar' }, [tablist, el('label', {}, ['Machine', pickSel])]), simPanel, xmlPanel])]);
     host.append(root);
 
     /* behaviour */

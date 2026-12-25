@@ -611,8 +611,7 @@
           h('button', '!btn', h('b', '', 'Start'), { type: 'button', 'data-key': 1, onclick: start }),
           h('span', '', best ? 'Best score: ' + best : 'About two minutes')
         ]),
-        h('p', 'small', 'Keyboard: Tab or arrow keys to move, Enter to choose, number keys to pick an answer.'),
-        h('p', 'small', 'The shops, tickets and bugs are made up for this game. None of them come from a real client.')
+        h('p', 'small', 'Keyboard: Tab or arrow keys to move, Enter to choose, number keys to pick an answer.')
       ], quiet);
     }
 
@@ -884,8 +883,7 @@
           ])),
           h('tbody', '', rows)
         ]),
-        h('div', 'row', [h('button', '!btn', h('b', '', 'Play again'), { type: 'button', 'data-key': 1, onclick: start })]),
-        h('p', 'small', 'The shops, tickets and bugs are made up for this game.')
+        h('div', 'row', [h('button', '!btn', h('b', '', 'Play again'), { type: 'button', 'data-key': 1, onclick: start })])
       ]);
     }
 

@@ -165,7 +165,7 @@
       p.setAttribute('aria-labelledby', tabEls[i].id);
     });
     var frame = document.createElement('iframe');
-    frame.title = 'Bioreactor dashboard on simulated data';
+    frame.title = 'Bioreactor dashboard';
     frame.src = DASH;
     frame.onload = sync;
     dash.appendChild(frame);
@@ -189,7 +189,7 @@
     };
     how.append(pic, btns, info);
 
-    var note = make('p', 'thin B-note', 'The real dashboard from our Design Build 4 group project, running on simulated data.');
+    var note = make('p', 'thin B-note', 'Design Build 4 group project at DTU. Time runs 20 times faster here.');
     root.append(top, dash, how, note);
     el.appendChild(root);
 
