@@ -508,8 +508,8 @@
 .${P}root{container-type:inline-size;padding:0 10px 10px;font-size:13px}
 .${P}note{position:sticky;top:0;z-index:2;margin:0 -10px 10px;padding:6px 10px;background:#ffffe1;border-bottom:1px solid #808080;font-size:12px;line-height:1.35}
 .${P}grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-.${P}col{display:flex;flex-direction:column;gap:10px;min-width:0}
-@container (min-width:640px){.${P}grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.${P}readbox{order:1}}
+@container (min-width:640px){.${P}grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;align-items:start}.${P}grid>*{grid-column:1}.${P}grid>.${P}short{grid-column:2;grid-row:1/span 3}.${P}readbox{order:1}}
+.${P}grid>*{min-width:0}
 .${P}root [hidden]{display:none}
 .${P}samples{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
 .${P}samples .btn{min-height:32px;padding:2px 10px;font-size:12px}
@@ -607,19 +607,19 @@
     const listEl = h('ol', { class: P + 'list' });
     const msg = h('div', { class: 'sunken ' + P + 'msg' });
     const listHint = h('p', { class: P + 'hint' });
+    const shortBox = h('fieldset', { class: P + 'short' }, h('legend', {}, 'Shortlist'), msg, listEl, listHint);
     const live = h('div', { role: 'status', style: 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)' });
 
     const root = h('div', { class: P + 'root' },
       h('p', { class: P + 'note' }, h('strong', {}, 'Simplified browser demo. '), 'Invented people, its own simple scoring, no client code or data. Demo date: 1 January.'),
       h('div', { class: P + 'grid' },
-        h('div', { class: P + 'col' },
-          h('fieldset', {}, h('legend', {}, 'Client request'),
-            h('div', { class: P + 'samples', role: 'group', 'aria-label': 'Sample requests' }, sampleBtns),
-            h('label', { class: P + 'lab', for: id + 'text' }, 'Pick a sample above or write your own:'), area,
-            h('div', { class: P + 'go' }, find, state)),
-          readBox,
-          h('fieldset', {}, h('legend', {}, 'What matters most'), rowsW, weightHint, reset)),
-        h('div', { class: P + 'col' }, h('fieldset', {}, h('legend', {}, 'Shortlist'), msg, listEl, listHint))),
+        h('fieldset', {}, h('legend', {}, 'Client request'),
+          h('div', { class: P + 'samples', role: 'group', 'aria-label': 'Sample requests' }, sampleBtns),
+          h('label', { class: P + 'lab', for: id + 'text' }, 'Pick a sample above or write your own:'), area,
+          h('div', { class: P + 'go' }, find, state)),
+        shortBox,
+        readBox,
+        h('fieldset', {}, h('legend', {}, 'What matters most'), rowsW, weightHint, reset)),
       live);
     root.style.position = 'relative';
 
@@ -703,7 +703,8 @@
 
     function showMessage(...lines) { msg.replaceChildren(...lines.map(t => h('p', {}, t))); msg.hidden = !lines.length; }
 
-    function run() {
+    // first: the run that fills the window when it opens; no sound and no scrolling.
+    function run(first) {
       const text = area.value;
       result = match(text); ranText = text; open.clear(); cards.clear();
       listEl.replaceChildren(); listHint.textContent = ''; state.textContent = '';
@@ -715,10 +716,10 @@
         if (result.thin && !result.useSkills) notes.push('No skills found, so this ranking only uses experience, availability, language and place.');
         else if (result.thin) notes.push('No specific skills found, so this ranking leans on similar wording. Add a skill for a better match.');
         showMessage(...notes);
-        const first = rank(result, weights).rows; open.add(first[0].p.id);
-        listHint.textContent = first.length < 5 ? 'Only ' + first.length + ' of ' + PEOPLE.length + ' people have something relevant to offer.'
-          : 'Best 5 of ' + PEOPLE.length + ' invented consultants.' + (result.useSkills && first.slice(0, 5).some(a => a.cover !== null && a.cover < WEAK) ? ' The last ones are weak matches that fill up the list.' : '');
-        draw(false); play('ding');
+        const all = rank(result, weights).rows; open.add(all[0].p.id);
+        listHint.textContent = all.length < 5 ? 'Only ' + all.length + ' of ' + PEOPLE.length + ' people have something relevant to offer.'
+          : 'Best 5 of ' + PEOPLE.length + ' invented consultants.' + (result.useSkills && all.slice(0, 5).some(a => a.cover !== null && a.cover < WEAK) ? ' The last ones are weak matches that fill up the list.' : '');
+        draw(false); if (!first) play('ding');
       } else {
         const lines = result.status === 'empty' ? ['Write a request first, or pick one of the samples.']
           : result.status === 'nomatch' ? ['Nobody in this small demo team covers ' + list(result.req.skills.map(s => s.label), 'or') + '.', 'Try a related skill, or remove one of the requirements.']
@@ -728,18 +729,18 @@
       }
       // On a narrow window the answer is below the fold, so bring it into view.
       // Scroll only this window, not the desktop behind it.
-      if (result.req && root.clientWidth < 640) {
-        const to = result.status === 'ok' ? readBox : msg, gap = root.firstChild.offsetHeight + 8;
+      if (!first && result.req && root.clientWidth < 640) {
+        const to = result.status === 'ok' ? shortBox : msg, gap = root.firstChild.offsetHeight + 8;
         el.scrollTo({ top: el.scrollTop + to.getBoundingClientRect().top - el.getBoundingClientRect().top - gap, behavior: reduced() ? 'auto' : 'smooth' });
       }
     }
 
-    find.addEventListener('click', run);
+    find.addEventListener('click', () => run());
     area.addEventListener('input', edited);
     area.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
     area.value = SAMPLES[0][1];
-    edited(); showWeights();
-    showMessage('Press Find consultants to rank ' + PEOPLE.length + ' invented people against the request.', 'Each result shows why it was picked and what is missing.');
+    edited();
+    run(true);
     el.append(root);
     return {
       destroy() { clearTimeout(sayTimer); result = null; cards.clear(); root.remove(); },
