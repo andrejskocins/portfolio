@@ -27,9 +27,9 @@
       buoy: { file: 'Solar_Buoy.ino', name: 'Solar-powered buoy', where: 'Technical University of Denmark', when: 'DTU coursework', tags: ['Arduino', 'Embedded', 'Data analysis'],
         blurb: 'Designed an energy-efficient buoy that runs on solar power.',
         points: ['Analysed solar data to size the energy budget.', 'Arduino-based electronics.', 'Designed for energy efficiency end to end.'] },
-      esp32: { file: 'ESP32_Server.cpp', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework', tags: ['ESP32', 'C++', 'Embedded', 'Web'],
+      esp32: { file: 'ESP32_Server.py', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework', tags: ['ESP32', 'MicroPython', 'Embedded', 'Web'],
         blurb: 'A web server running on an ESP32 microcontroller.',
-        points: ['Control the device straight from a browser.', 'Bridges embedded hardware and the web.'] },
+        points: ['See live pin and sensor readings in a browser.', 'Bridges embedded hardware and the web.'] },
       fsmd: { file: 'FSMD_Sim.py', name: 'FSMD simulator', where: 'Technical University of Denmark', when: 'DTU coursework', tags: ['Python', 'XML'],
         blurb: 'A simulator for FSMDs (finite state machines with datapath), the model behind a lot of digital hardware design.',
         points: ['Written in Python.', 'Machines are described in XML configuration files.'] }

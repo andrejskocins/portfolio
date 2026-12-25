@@ -584,7 +584,7 @@ English · Latvian · Russian · French
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
 <li>Algae and mussel bioreactor (ESP32 + live web dashboard)</li>
 <li>Solar-powered buoy (Arduino + solar data analysis)</li>
-<li>ESP32 web server for browser device control</li>
+<li>ESP32 web server with live sensor readings</li>
 <li>FSMD simulator in Python</li>
 </ul>
 <div><a href="#projects">Open in Projects &gt;&gt;</a></div>
@@ -847,10 +847,10 @@ const PROJECTS = {
     tags: ['Arduino', 'Embedded', 'Data analysis'],
     blurb: 'Designed an energy-efficient buoy that runs on solar power.',
     points: ['Analysed solar data to size the energy budget.', 'Arduino-based electronics.', 'Designed for energy efficiency end to end.'], demo: { app: 'buoy' } },
-  esp32: { file: 'ESP32_Server.cpp', color: '#c0a0ff', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework',
-    tags: ['ESP32', 'C++', 'Embedded', 'Web'],
+  esp32: { file: 'ESP32_Server.py', color: '#c0a0ff', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework',
+    tags: ['ESP32', 'MicroPython', 'Embedded', 'Web'],
     blurb: 'A web server running on an ESP32 microcontroller.',
-    points: ['Control the device straight from a browser.', 'Bridges embedded hardware and the web.'], url: 'https://github.com/andrejskocins/esp32-web-server', demo: { app: 'esp32' } },
+    points: ['See live pin and sensor readings in a browser.', 'Bridges embedded hardware and the web.'], url: 'https://github.com/andrejskocins/esp32-web-server', demo: { app: 'esp32' } },
   fsmd: { file: 'FSMD_Sim.py', color: '#e0e0e0', name: 'FSMD simulator', where: 'Technical University of Denmark', when: 'DTU coursework',
     tags: ['Python', 'XML'],
     blurb: 'A simulator for FSMDs (finite state machines with datapath), the model behind a lot of digital hardware design.',
