@@ -923,6 +923,8 @@ const GROUP_ORDER = [
 ];
 // Windows that live inside another window.
 const CHILD_OF = { job: 'work', other: 'work' };
+// Opening height of the buoy window: enough for its whole animated scene.
+const BUOY_MIN_H = 345;
 const EMAIL = 'kocins.andrejs@gmail.com';
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const isPhone = () => window.innerWidth < 700;
@@ -1144,7 +1146,7 @@ class Component extends DCLogic {
   firstWindows(phone) {
     const wins = { title: { open: true, z: 1, seq: 1 } };
     if (!phone) {
-      wins.projects = { open: true, z: 2, seq: 3 };
+      if (this.hasApp('buoy')) wins.buoy = { open: true, z: 2, seq: 3 };
       wins.welcome = { open: true, z: 3, seq: 2 };
     }
     return { wins, foc: phone ? null : 'welcome', icon: null };
@@ -1336,35 +1338,32 @@ class Component extends DCLogic {
     const x = W < 900 ? 8 : this.iconsEdge() + 8;
     return { x, y: 8, w: W - x - 8, h: H - 16, auto: true };
   }
-  // The hero fills the desktop beside the icons; Projects and Welcome go over its empty right
-  // side, below the Big Dipper. If that space is too small they start minimised instead.
+  // The hero fills the desktop beside the icons. The live buoy and Welcome go over its empty
+  // right side: below the Big Dipper if there is room, over it if not. On short screens
+  // Welcome stands alone and the buoy starts minimised; on narrow ones both do.
   arrange(first) {
     const W = this.desk.clientWidth, H = this.desk.clientHeight, g = this.geo;
     if (!g.title || g.title.auto) g.title = this.heroGeo();
     const t = g.title, idle = (id) => !g[id] || g[id].auto;
-    if (!idle('projects') || !idle('welcome')) return;
-    const x = Math.round(t.x + t.w * 0.6) + 12, w = W - x - 20;
-    const y = Math.round(76 + clamp(t.w * 0.03, 20, 36) + clamp(t.w * 0.24, 150, 320) * 0.375), h = H - y - 32;
-    const el = byId('welcome');
-    if (w < 380 || h < 400) {
+    if (!idle('buoy') || !idle('welcome')) return;
+    const x = Math.round(t.x + t.w * 0.6) + 12, w = W - x - 20, bottom = H - 32, gap = 8;
+    const sky = Math.round(76 + clamp(t.w * 0.03, 20, 36) + clamp(t.w * 0.24, 150, 320) * 0.375);
+    const tuck = (ids) => {
       const wins = { ...this.state.wins }, foc = this.state.foc;
-      ['projects', 'welcome'].forEach((id) => {
+      ids.forEach((id) => {
         if (first || (g[id] && wins[id].open)) wins[id] = { ...wins[id], min: true };
         delete g[id];
       });
-      this.setState({ wins, foc: foc === 'projects' || foc === 'welcome' ? 'title' : foc });
-      return;
-    }
+      this.setState({ wins, foc: ids.includes(foc) ? 'title' : foc });
+    };
+    if (w < 380) { tuck(['buoy', 'welcome']); return; }
+    const el = byId('welcome');
     if (!shown(el)) return;
-    const wh = this.natural(el, w);
-    if (h - wh - 8 >= 320) {
-      g.projects = { x, y, w, h: h - wh - 8, auto: true };
-      g.welcome = { x, y: y + h - wh, w, h: wh, auto: true };
-    } else {
-      const ww = w - 28, wh2 = Math.min(this.natural(el, ww), h - 84);
-      g.projects = { x, y, w: w - 12, h: h - 36, auto: true };
-      g.welcome = { x: x + 28, y: y + h - wh2, w: ww, h: wh2, auto: true };
-    }
+    const wh = this.natural(el, w), y = Math.min(sky, bottom - wh - gap - BUOY_MIN_H);
+    if (bottom - wh < 16) { tuck(['buoy', 'welcome']); return; }
+    g.welcome = { x, y: bottom - wh, w, h: wh, auto: true };
+    if (y < 8) { tuck(['buoy']); return; }
+    g.buoy = { x, y, w, h: bottom - wh - gap - y, auto: true };
   }
   handleResize() {
     const phone = isPhone();
