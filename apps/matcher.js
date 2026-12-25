@@ -505,7 +505,8 @@
 
   const P = 'ak-matcher-';
   const CSS = `
-.${P}root{container-type:inline-size;padding:10px;font-size:13px}
+.${P}root{container-type:inline-size;padding:0 10px 10px;font-size:13px}
+.${P}note{position:sticky;top:0;z-index:2;margin:0 -10px 10px;padding:6px 10px;background:#ffffe1;border-bottom:1px solid #808080;font-size:12px;line-height:1.35}
 .${P}grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @container (min-width:640px){.${P}grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;align-items:start}.${P}grid>*{grid-column:1}.${P}grid>.${P}short{grid-column:2;grid-row:1/span 3}.${P}readbox{order:1}}
 .${P}grid>*{min-width:0}
@@ -610,6 +611,7 @@
     const live = h('div', { role: 'status', style: 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)' });
 
     const root = h('div', { class: P + 'root' },
+      h('p', { class: P + 'note' }, h('strong', {}, 'Simplified browser demo.')),
       h('div', { class: P + 'grid' },
         h('fieldset', {}, h('legend', {}, 'Client request'),
           h('div', { class: P + 'samples', role: 'group', 'aria-label': 'Sample requests' }, sampleBtns),
@@ -728,7 +730,7 @@
       // On a narrow window the answer is below the fold, so bring it into view.
       // Scroll only this window, not the desktop behind it.
       if (!first && result.req && root.clientWidth < 640) {
-        const to = result.status === 'ok' ? shortBox : msg, gap = 8;
+        const to = result.status === 'ok' ? shortBox : msg, gap = root.firstChild.offsetHeight + 8;
         el.scrollTo({ top: el.scrollTop + to.getBoundingClientRect().top - el.getBoundingClientRect().top - gap, behavior: reduced() ? 'auto' : 'smooth' });
       }
     }
