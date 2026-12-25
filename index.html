@@ -6,6 +6,18 @@
 <title>Andrejs Kocins — Portfolio</title>
 <script src="./vendor/react.js"></script>
 <script src="./vendor/react-dom.js"></script>
+<script src="./apps/fsmd.js"></script>
+<script src="./apps/matcher.js"></script>
+<script src="./apps/esp32.js"></script>
+<script src="./apps/buoy.js"></script>
+<script src="./apps/bioreactor.js"></script>
+<script src="./apps/gallery.js"></script>
+<script src="./apps/terminal.js"></script>
+<script src="./apps/tickets.js"></script>
+<script src="./apps/mines.js"></script>
+<script src="./apps/guestbook.js"></script>
+<script src="./apps/sky.js"></script>
+<script src="./apps/extras.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -20,7 +32,7 @@ body{margin:0}
 a{color:#0000ee}
 a:visited{color:#551a8b}
 a:hover{color:#d10000}
-.win{background:#c0c0c0;border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;box-shadow:inset -1px -1px 0 #808080,inset 1px 1px 0 #dfdfdf;padding:3px;min-width:0;scroll-margin-top:16px}
+.win{background:#c0c0c0;border:2px solid;border-color:#ffffff #404040 #404040 #ffffff;box-shadow:inset -1px -1px 0 #808080,inset 1px 1px 0 #dfdfdf;padding:3px;min-width:0;scroll-margin-top:8px}
 .titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 3px 3px 6px;min-height:30px;color:#fff;background:linear-gradient(90deg,var(--title),color-mix(in srgb,var(--title) 50%,#3aa0ff))}
 .tb-left{display:flex;align-items:center;gap:6px;min-width:0}
 .tb-title{margin:0;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -53,14 +65,11 @@ legend{padding:0 4px}
 .task{display:inline-flex;align-items:center;gap:6px;min-height:36px;min-width:0;max-width:170px;padding:2px 10px;background:#c0c0c0;color:#000;border:2px solid;font:13px Tahoma,Verdana,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .task.on{border-color:#404040 #fff #fff #404040;background:#e3e3e3;font-weight:700}
 .task.off{border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px 0 #808080}
-a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 /* Window buttons keep their full label; when they don't all fit, the strip scrolls sideways instead of cutting words off */
 .taskstrip{scrollbar-width:none}
 .taskstrip::-webkit-scrollbar{display:none}
 .taskstrip .tw{flex:none;max-width:none}
 @media (max-width:1000px){.taskstrip .tw{padding:2px 7px}}
-/* Phones: no room for nine buttons, so show only the active window; the Start menu lists the rest */
-@media (max-width:600px){.taskstrip .tw.off{display:none}.taskstrip .tw.on{flex:1;max-width:none}}
 .smenu a,.smenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 14px;background:transparent;border:0;color:#000;text-decoration:none;font:13px Tahoma,Verdana,sans-serif;text-align:left;cursor:pointer}
 .smenu a:hover,.smenu button:hover,.smenu a:focus-visible,.smenu button:focus-visible{background:var(--title);color:#fff;outline:none}
 .smhint{font-size:12px;color:#505050}
@@ -69,7 +78,7 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 .smenu .smarrow{margin-left:auto;font-size:10px}
 /* Settings flyout: opens to the right like Win95; inline on narrow screens where there is no room */
 .flyout{position:absolute;left:100%;bottom:-3px;width:200px;padding:3px;display:flex;flex-direction:column}
-@media (max-width:600px){.flyout{position:static;width:auto;margin:0 4px 4px 34px}}
+@media (max-width:699px){.smenu .flyout{position:static;width:auto;max-height:none;overflow:visible;margin:0 4px 4px 12px}}
 .smenu .swatch{width:18px;height:14px;flex:none;border:1px solid #000;display:flex}
 .smenu .swatch i{flex:1}
 .smenu .radio{width:10px;flex:none;text-align:center}
@@ -77,12 +86,12 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 .msgbox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(360px,calc(100vw - 32px))}
 .shutdown{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:24px;text-align:center}
 .smenu a:hover .smhint,.smenu button:hover .smhint,.smenu a:focus-visible .smhint,.smenu button:focus-visible .smhint{color:#dcdcff}
-.pick{display:flex;flex-direction:column;align-items:center;gap:4px;width:112px;min-height:84px;padding:6px 4px;background:transparent;border:1px dotted transparent;font:12px Tahoma,Verdana,sans-serif;cursor:pointer;text-align:center}
+.pick{display:flex;flex-direction:column;align-items:center;gap:4px;width:124px;min-height:84px;padding:6px 4px;background:transparent;border:1px dotted transparent;font:12px Tahoma,Verdana,sans-serif;cursor:pointer;text-align:center}
 .pick:focus-visible{border-color:#000;outline:none}
 .tree{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:2px 6px;border:1px dotted transparent;font:13px Tahoma,Verdana,sans-serif;cursor:pointer;text-align:left}
 .tree:focus-visible{border-color:#000;outline:none}
 /* The name picks up where the DOS boot screen left off: same pixel face, one hard shadow */
-.giant{margin:0;font-family:VT323,"Lucida Console",monospace;font-weight:400;font-size:clamp(84px,17vw,240px);line-height:.8;letter-spacing:0;color:#ffd400;text-shadow:.04em .04em 0 #ff4fb8}
+.giant{margin:0;font-family:VT323,"Lucida Console",monospace;font-weight:400;font-size:clamp(56px,min(33cqh,18.5cqw),290px);line-height:.8;letter-spacing:0;color:#ffd400;text-shadow:.04em .04em 0 #ff4fb8}
 /* Facts in the hero: dark inset panels so they read as information; only buttons are raised */
 .htag{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:4px 12px 4px 8px;font-size:15px;color:#fff;background:rgba(0,0,0,.55);border:1px solid;border-color:#404040 #9a9a9a #9a9a9a #404040}
 .htag svg{flex:none}
@@ -92,16 +101,17 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 .led{width:10px;height:10px;flex:none;border-radius:50%;background:#1fd10b;box-shadow:0 0 0 1px #0b5d05,0 0 6px #39ff14}
 /* Night sky: two pixel-star tiles of different sizes so the pattern never visibly repeats */
 .stars{position:relative;overflow:hidden;background-color:#05051a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160' shape-rendering='crispEdges'%3E%3Crect x='1' y='146' width='1' height='1' fill='%23ffffff' opacity='0.64'/%3E%3Crect x='85' y='53' width='1' height='1' fill='%239fd8ff'/%3E%3Crect x='86' y='109' width='1' height='1' fill='%239fd8ff'/%3E%3Crect x='39' y='60' width='1' height='1' fill='%239fd8ff'/%3E%3Crect x='9' y='109' width='1' height='1' fill='%23fff1c4' opacity='0.67'/%3E%3Cpath d='M20 81h1v3h-1zM19 82h3v1h-3z' fill='%239fd8ff' opacity='.55'/%3E%3Crect x='20' y='82' width='1' height='1' fill='%23fff'/%3E%3Cpath d='M102 91h1v3h-1zM101 92h3v1h-3z' fill='%23fff1c4' opacity='.55'/%3E%3Crect x='102' y='92' width='1' height='1' fill='%23fff'/%3E%3Crect x='59' y='53' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='25' y='48' width='1' height='1' fill='%23ffffff' opacity='0.72'/%3E%3Crect x='89' y='116' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='44' y='89' width='1' height='1' fill='%23ffffff' opacity='0.43'/%3E%3Crect x='144' y='9' width='1' height='1' fill='%23ffffff' opacity='0.62'/%3E%3Crect x='147' y='82' width='1' height='1' fill='%23ffffff' opacity='0.46'/%3E%3Crect x='58' y='67' width='1' height='1' fill='%23cfe6ff' opacity='0.60'/%3E%3Crect x='37' y='144' width='1' height='1' fill='%23fff1c4' opacity='0.60'/%3E%3Crect x='101' y='82' width='1' height='1' fill='%239fd8ff' opacity='0.73'/%3E%3Crect x='63' y='112' width='1' height='1' fill='%23cfe6ff' opacity='0.49'/%3E%3Crect x='53' y='62' width='1' height='1' fill='%23fff1c4'/%3E%3Crect x='18' y='130' width='1' height='1' fill='%23ffffff' opacity='0.41'/%3E%3Crect x='13' y='158' width='1' height='1' fill='%23cfe6ff' opacity='0.41'/%3E%3Crect x='73' y='94' width='1' height='1' fill='%23fff1c4' opacity='0.70'/%3E%3Cpath d='M141 139h1v3h-1zM140 140h3v1h-3z' fill='%239fd8ff' opacity='.55'/%3E%3Crect x='141' y='140' width='1' height='1' fill='%23fff'/%3E%3Crect x='44' y='2' width='1' height='1' fill='%23ffffff' opacity='0.35'/%3E%3Crect x='98' y='37' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='109' y='38' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='60' y='142' width='1' height='1' fill='%23ffffff' opacity='0.35'/%3E%3Cpath d='M145 100h1v3h-1zM144 101h3v1h-3z' fill='%23ffffff' opacity='.55'/%3E%3Crect x='145' y='101' width='1' height='1' fill='%23fff'/%3E%3Cpath d='M143 29h1v3h-1zM142 30h3v1h-3z' fill='%23cfe6ff' opacity='.55'/%3E%3Crect x='143' y='30' width='1' height='1' fill='%23fff'/%3E%3Crect x='108' y='43' width='1' height='1' fill='%23ffffff' opacity='0.58'/%3E%3Crect x='9' y='122' width='1' height='1' fill='%239fd8ff'/%3E%3Crect x='79' y='6' width='1' height='1' fill='%23fff1c4' opacity='0.40'/%3E%3Crect x='109' y='142' width='1' height='1' fill='%23fff1c4' opacity='0.69'/%3E%3Crect x='157' y='151' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='40' y='115' width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='226' height='226' viewBox='0 0 113 113' shape-rendering='crispEdges'%3E%3Crect x='4' y='110' width='1' height='1' fill='%23cfe6ff' opacity='0.75'/%3E%3Crect x='92' y='63' width='1' height='1' fill='%23cfe6ff'/%3E%3Crect x='108' y='91' width='1' height='1' fill='%23fff1c4' opacity='0.61'/%3E%3Crect x='88' y='110' width='1' height='1' fill='%23cfe6ff' opacity='0.53'/%3E%3Crect x='61' y='109' width='1' height='1' fill='%23ffffff' opacity='0.71'/%3E%3Crect x='49' y='26' width='1' height='1' fill='%23fff1c4' opacity='0.62'/%3E%3Crect x='51' y='65' width='1' height='1' fill='%23ffffff' opacity='0.49'/%3E%3Crect x='51' y='42' width='1' height='1' fill='%239fd8ff'/%3E%3Cpath d='M109 85h1v3h-1zM108 86h3v1h-3z' fill='%23fff1c4' opacity='.55'/%3E%3Crect x='109' y='86' width='1' height='1' fill='%23fff'/%3E%3Crect x='59' y='82' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='44' y='103' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='53' y='60' width='1' height='1' fill='%23ffffff'/%3E%3Crect x='1' y='36' width='1' height='1' fill='%23fff1c4'/%3E%3Crect x='96' y='102' width='1' height='1' fill='%23ffffff' opacity='0.39'/%3E%3C/svg%3E"),linear-gradient(#03031a,#0a0c2e);background-size:320px 320px,226px 226px,100% 100%;background-position:0 0,97px 61px,0 0}
-.stars>*{position:relative}
 /* Big Dipper, top right. Sizes follow the real magnitudes: Megrez is the faintest, Alcor sits beside Mizar */
 .stars>.dipper{position:absolute;top:clamp(12px,3vw,36px);right:clamp(12px,3vw,40px);width:clamp(150px,24vw,320px);height:auto;pointer-events:none}
-@media (max-width:600px){.stars>.dipper{width:120px;top:10px;right:10px}}
+@media (max-width:699px){.stars>.dipper{width:120px;top:10px;right:10px}}
+/* The live sky (apps/sky.js) draws its own Dipper; this one is the fallback */
+.hassky>.dipper{display:none}
 /* Five steps on one row; long labels wrap inside their button instead of pushing the last step to a new line */
 .steprow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr) auto) minmax(0,1fr);gap:6px;align-items:stretch}
 .stepper .step{min-width:0;padding:4px 8px;text-align:center;line-height:1.25}
 .stepper .arr{align-self:center}
 /* Phones: too narrow for five across, so stack them; the numbers carry the order */
-@media (max-width:600px){.steprow{grid-template-columns:1fr}.stepper .arr{display:none}}
+@container (max-width:560px){.steprow{grid-template-columns:1fr}.stepper .arr{display:none}}
 .stepper.play .step{animation:stepLit 7.5s 1}
 .stepper.play .step.last{animation:stepFinal .2s forwards}
 @keyframes stepLit{0%,19%{background:var(--title);color:#fff;border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px 0 #000}20%,100%{background:#c0c0c0;color:#000}}
@@ -112,14 +122,91 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 .stepper.play .flowfill{animation:flow 7.5s steps(30) 1 forwards}
 @keyframes flow{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion:reduce){.ticker-track,.blink,.stepper.play .step,.stepper.play .arr,.stepper.play .flowfill{animation:none}.ticker-track{padding-left:16px}.flowfill{width:100%}.stepper .step.last{background:var(--title);color:#fff;border-color:#404040 #fff #fff #404040}}
+/* ---- Desktop shell ---- */
+.y2k{--tb:48px;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background-color:var(--desk)}
+.desktop{flex:1;min-height:0;position:relative;z-index:0;isolation:isolate;overflow:hidden;overflow:clip;background-color:var(--desk)}
+.taskbar{position:relative;z-index:10;flex:none;height:var(--tb);background:#c0c0c0;border-top:2px solid #fff;box-shadow:0 -1px 0 #dfdfdf;padding:4px 6px;display:flex;align-items:center;gap:6px}
+.task svg{flex:none}
+.smenu{position:absolute;bottom:calc(100% + 6px);left:0;width:240px;min-height:140px;display:flex;padding:3px}
+/* Windows: position and size are set by the script; React only switches the classes */
+.dw{position:absolute;display:flex;flex-direction:column}
+.dw:focus{outline:none}
+.dw.shut{display:none}
+.dw>.titlebar{flex:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+.dw>.menubar,.dw>.statusbar{flex:none}
+.dw.inact .titlebar{background:#6e6e6e}
+.dwbody{flex:1;min-height:0;overflow:auto;container-type:inline-size;overscroll-behavior:contain;position:relative}
+.appbody{background:#c0c0c0}
+.tbtns{display:flex;gap:2px;flex:none}
+.tbb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;padding:0;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px 0 #808080;cursor:pointer}
+.tbb:active{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px 0 #808080}
+.tbb:focus-visible{outline:2px solid #ffd400;outline-offset:0}
+.tbb .g-res,.dw.max .tbb .g-max{display:none}
+.dw.max .tbb .g-res{display:block}
+@media (pointer:coarse){.tbb{width:36px;height:32px}}
+/* Resize handles sit on the frame and reach a little outside it */
+.rz i{position:absolute;touch-action:none}
+.rz [data-rz=n]{top:-4px;left:8px;right:8px;height:8px;cursor:ns-resize}
+.rz [data-rz=s]{bottom:-4px;left:8px;right:8px;height:8px;cursor:ns-resize}
+.rz [data-rz=w]{left:-4px;top:8px;bottom:8px;width:8px;cursor:ew-resize}
+.rz [data-rz=e]{right:-4px;top:8px;bottom:8px;width:8px;cursor:ew-resize}
+.rz [data-rz=nw]{left:-4px;top:-4px;width:14px;height:14px;cursor:nwse-resize}
+.rz [data-rz=se]{right:-4px;bottom:-4px;width:18px;height:18px;cursor:nwse-resize}
+.rz [data-rz=ne]{right:-4px;top:-4px;width:10px;height:10px;cursor:nesw-resize}
+.rz [data-rz=sw]{left:-4px;bottom:-4px;width:18px;height:18px;cursor:nesw-resize}
+.dw.max .rz{display:none}
+/* While dragging, window contents must not react to the pointer */
+.desktop.dragging .dwbody,.desktop.dragging .stars{pointer-events:none}
+/* Desktop icons */
+.icons{position:absolute;left:4px;top:4px;height:calc(100% - 8px);display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,66px);grid-auto-columns:86px;align-content:start;pointer-events:none}
+.dicon{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px 2px;background:transparent;border:1px dotted transparent;color:#fff;font:12px/1.2 Tahoma,Verdana,sans-serif;text-align:center;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dicon svg{flex:none}
+.dlabel{padding:0 3px;max-width:100%;overflow-wrap:break-word}
+.dicon.sel .dlabel{background:var(--title)}
+.dicon:focus-visible{outline:none;border-color:#fff}
+.dicon:focus-visible .dlabel{background:var(--title)}
+/* Hero: text on the left, sky (and room for other windows) on the right */
+.stars{flex:1;min-height:0;margin-top:3px;overflow:auto;container-type:size;display:flex;flex-direction:column}
+.skylayer{position:absolute;inset:0}
+/* Clicks between the words belong to the sky behind them */
+.herotext{position:relative;margin:auto 0;width:60%;padding:20px clamp(16px,4cqw,64px);display:flex;flex-direction:column;gap:clamp(14px,3.6cqh,32px);pointer-events:none}
+.herotext a,.herotext button{pointer-events:auto}
+@container (max-width:760px){.herotext{width:100%}}
+.dw>.statusbar{font-size:12px}
+/* Start menu: programs list */
+.smprog{position:static}
+.smenu .progs{bottom:0;width:560px;max-width:calc(100vw - 260px);max-height:calc(100dvh - 70px);overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.proghead{padding:6px 14px 2px;font-size:12px;font-weight:700;color:#303030}
+.progs button svg{flex:none}
+@media (max-width:1000px){.smenu .progs{width:400px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Phones: the hero is the home screen with the icons under it; windows fill the screen above the taskbar */
+@media (max-width:699px){
+.desktop{overflow:hidden auto}
+#title{position:relative;display:flex}
+#title>.titlebar>.tbtns,.dw .rz,.tbb[data-act=min],.tbb[data-act=max]{display:none}
+.dw:not(#title){position:fixed;left:0;right:0;top:0;bottom:var(--tb)}
+.tbb{width:48px;height:36px}
+.dw:not(#title)>.titlebar{min-height:42px}
+.dw>.titlebar{touch-action:auto}
+.stars{container-type:inline-size;flex:none;overflow:hidden}
+/* The top 90px on the right belong to the Big Dipper and its star names */
+.herotext{width:100%;padding:92px 16px 24px;gap:20px}
+.giant{font-size:clamp(84px,30vw,190px)}
+.icons{position:static;height:auto;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-columns:auto;gap:8px 4px;padding:14px 8px 24px}
+.dicon{min-height:76px;cursor:pointer}
+.smenu{max-height:calc(100dvh - 64px);overflow:hidden auto;width:min(290px,calc(100vw - 16px))}
+.smenu .progs{max-width:none;max-height:none;overflow:visible;display:block}
+.smenu>div:last-child{align-self:flex-start}
+.smenu:has(.flyout)>div:first-child{display:none}
+}
 </style>
 </helmet>
 
-<div class="y2k" style="--desk: {{deskColor}}; --title: {{titleColor}}; min-height: 100vh; background-color: var(--desk); display: flex; flex-direction: column">
+<div class="y2k" style="--desk: {{deskColor}}; --title: {{titleColor}}">
 
 <!-- BOOT SEQUENCE -->
 <sc-if value="{{booting}}" hint-placeholder-val="{{false}}">
-<div class="pix" onClick="{{skipBoot}}" style="cursor: pointer; flex: 1; min-height: 100vh; background: #000; color: #c0c0c0; padding: clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 6px; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25">
+<div class="pix" onClick="{{skipBoot}}" style="cursor: pointer; flex: 1; min-height: 0; overflow: auto; background: #000; color: #c0c0c0; padding: clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 6px; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25">
 <div>Andrejs-DOS Version 2.0</div>
 <div>(C) Copyright Andrejs Kocins 2004-2026.</div>
 <div style="height: 18px"></div>
@@ -140,20 +227,23 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 </sc-if>
 
 <sc-if value="{{booted}}" hint-placeholder-val="{{true}}">
-<main style="flex: 1 0 auto; width: 100%; max-width: 1240px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 20px">
+<main id="desktop" class="desktop {{deskCls}}">
 
-
-<!-- TITLE PAGE -->
-<section id="title" class="win" aria-labelledby="t-title" style="min-height: calc(100vh - 110px); display: flex; flex-direction: column">
+<!-- HERO (home screen on phones) -->
+<section id="title" class="win dw {{win.title.cls}}" tabindex="-1" aria-labelledby="t-title">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#e33"></rect><rect x="9" y="1" width="6" height="6" fill="#3b3"></rect><rect x="1" y="9" width="6" height="6" fill="#36f"></rect><rect x="9" y="9" width="6" height="6" fill="#fc0"></rect></svg>
-<h2 id="t-title" class="tb-title">Andrejs_Kocins_Portfolio.exe</h2>
+<div class="tb-left">{{win.title.icon}}<h2 id="t-title" class="tb-title">Andrejs_Kocins_Portfolio.exe</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.title.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.title.maxLabel}}" title="{{win.title.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.title.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
-<div class="sunken stars" style="flex: 1; margin-top: 3px; padding: clamp(24px, 5vw, 64px) clamp(16px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vw, 32px)">
+<div class="sunken stars {{skyCls}}">
+<div id="sky" class="skylayer"></div>
 <!-- Big Dipper (Ursa Major): handle Alkaid, Mizar+Alcor, Alioth; bowl Megrez, Dubhe, Merak, Phecda -->
 <svg class="dipper" viewBox="-2 2 160 60" aria-hidden="true"><g shape-rendering="crispEdges"><rect x="4" y="26" width="1" height="9" fill="#ffffff" opacity=".6"></rect><rect x="0" y="30" width="9" height="1" fill="#ffffff" opacity=".6"></rect><rect x="3" y="29" width="3" height="3" fill="#ffffff"></rect><rect x="40" y="10" width="1" height="7" fill="#e6f2ff" opacity=".6"></rect><rect x="37" y="13" width="7" height="1" fill="#e6f2ff" opacity=".6"></rect><rect x="39" y="12" width="3" height="3" fill="#e6f2ff"></rect><rect x="44" y="8" width="1" height="1" fill="#cfe6ff" opacity=".8"></rect><rect x="68" y="5" width="1" height="9" fill="#ffffff" opacity=".6"></rect><rect x="64" y="9" width="9" height="1" fill="#ffffff" opacity=".6"></rect><rect x="67" y="8" width="3" height="3" fill="#ffffff"></rect><rect x="96" y="17" width="2" height="2" fill="#fff1c4"></rect><rect x="150" y="8" width="1" height="9" fill="#ffffff" opacity=".6"></rect><rect x="146" y="12" width="9" height="1" fill="#ffffff" opacity=".6"></rect><rect x="149" y="11" width="3" height="3" fill="#ffffff"></rect><rect x="152" y="52" width="1" height="7" fill="#e6f2ff" opacity=".6"></rect><rect x="149" y="55" width="7" height="1" fill="#e6f2ff" opacity=".6"></rect><rect x="151" y="54" width="3" height="3" fill="#e6f2ff"></rect><rect x="106" y="49" width="1" height="7" fill="#e6f2ff" opacity=".6"></rect><rect x="103" y="52" width="7" height="1" fill="#e6f2ff" opacity=".6"></rect><rect x="105" y="51" width="3" height="3" fill="#e6f2ff"></rect></g></svg>
+<div class="herotext">
 <h1 class="giant">Andrejs<br>Kocins</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <span class="htag"><svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="3" width="4" height="1" fill="#c8102e"></rect><rect x="3" y="4" width="10" height="1" fill="#c8102e"></rect><rect x="1" y="5" width="14" height="1" fill="#c8102e"></rect><rect x="3" y="6" width="10" height="1" fill="#c8102e"></rect><rect x="6" y="7" width="4" height="1" fill="#c8102e"></rect><rect x="4" y="7" width="8" height="4" fill="#8a0b20"></rect><rect x="13" y="6" width="1" height="5" fill="#ffd400"></rect><rect x="12" y="11" width="3" height="2" fill="#ffd400"></rect></svg>BSc Cyber Systems, DTU · 3rd year</span>
@@ -169,22 +259,29 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 <a class="btn" href="https://linkedin.com/in/andrejs-kocins" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="#fff"></rect><rect x="2" y="2" width="12" height="12" fill="#1d5fa8"></rect><rect x="4" y="7" width="2" height="5" fill="#fff"></rect><rect x="4" y="4" width="2" height="2" fill="#fff"></rect><rect x="7" y="7" width="2" height="5" fill="#fff"></rect><rect x="9" y="7" width="3" height="2" fill="#fff"></rect><rect x="10" y="9" width="2" height="3" fill="#fff"></rect></svg>LinkedIn</a>
 </div>
 </div>
+</div>
+<div class="statusbar"><span class="thin" style="flex: 1">© 2026 Andrejs Kocins · Hand-crafted pixels · Best viewed in any browser</span></div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
+<!-- DESKTOP ICONS -->
+<div class="icons" role="group" aria-label="Desktop icons">
+<sc-for list="{{desktopIcons}}" as="d" hint-placeholder-count="9">
+<button type="button" class="dicon {{d.cls}}" data-icon="{{d.id}}" title="{{d.title}}">{{d.icon}}<span class="dlabel">{{d.short}}</span></button>
+</sc-for>
+</div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-
-<!-- LEFT COLUMN -->
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-
-<!-- WELCOME -->
-<section id="welcome" class="win" aria-labelledby="t-welcome">
+<!-- CONTENT WINDOWS -->
+<section id="welcome" class="win dw {{win.welcome.cls}}" tabindex="-1" aria-labelledby="t-welcome">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="14" height="9" fill="#c0c0c0"></rect><rect x="2" y="3" width="12" height="7" fill="#008080"></rect><rect x="5" y="11" width="6" height="3" fill="#808080"></rect></svg>
-<h2 id="t-welcome" class="tb-title">Welcome.exe</h2>
+<div class="tb-left">{{win.welcome.icon}}<h2 id="t-welcome" class="tb-title">Welcome.exe</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.welcome.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.welcome.maxLabel}}" title="{{win.welcome.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.welcome.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
+<div class="dwbody">
 <div class="winbody" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
 <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}">
@@ -204,17 +301,21 @@ a.task,a.task:visited,a.task:hover{color:#000;text-decoration:none}
 <a class="btn" href="#projects">See my projects</a>
 <a class="btn" href="#work">Work history</a>
 </div></div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="win" aria-labelledby="t-projects">
+<section id="projects" class="win dw {{win.projects.cls}}" tabindex="-1" aria-labelledby="t-projects">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="6" height="2" fill="#e8b400"></rect><rect x="1" y="4" width="14" height="10" fill="#ffd84a"></rect></svg>
-<h2 id="t-projects" class="tb-title">Exploring - C:\Andrejs\Projects</h2>
+<div class="tb-left">{{win.projects.icon}}<h2 id="t-projects" class="tb-title">Exploring - C:\Andrejs\Projects</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.projects.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.projects.maxLabel}}" title="{{win.projects.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.projects.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
 <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>F</u>avorites</span></div>
+<div class="dwbody">
 <div style="display: flex; align-items: center; gap: 6px; padding: 0 4px 6px">
 <span>Address</span>
 <div class="sunken" style="flex: 1; padding: 3px 6px; min-width: 0; overflow: hidden; white-space: nowrap">C:\Andrejs\Projects\{{folder.name}}\{{detail.file}}</div>
@@ -268,25 +369,32 @@ Projects
 <li>{{pt}}</li>
 </sc-for>
 </ul>
-<sc-if value="{{detail.hasLink}}" hint-placeholder-val="{{false}}">
-<div><a class="btn" href="https://github.com/andrejskocins" target="_blank" rel="noopener">View code on GitHub</a></div>
+<sc-if value="{{detail.actions}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-if value="{{detail.runDemo}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" style="font-weight: 700" onClick="{{detail.runDemo}}">Run demo</button></sc-if>
+<sc-if value="{{detail.url}}" hint-placeholder-val="{{false}}"><a class="btn" href="{{detail.url}}" target="_blank" rel="noopener">View code on GitHub</a></sc-if>
+</div>
 </sc-if>
 </div>
 </fieldset>
 </div>
 </div>
+</div>
 <div class="statusbar"><span class="thin" style="flex: 1">{{folderCount}} folder(s) · {{fileCount}} object(s) in this folder</span><span class="thin">1 selected</span></div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<!-- WORK (parent, with two child windows) -->
-<section id="work" class="win" aria-labelledby="t-work">
+<section id="work" class="win dw {{win.work.cls}}" tabindex="-1" aria-labelledby="t-work">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="2" width="6" height="3" fill="#8a5a2b"></rect><rect x="1" y="5" width="14" height="9" fill="#b9792f"></rect><rect x="1" y="8" width="14" height="1" fill="#6b4420"></rect><rect x="7" y="7" width="2" height="3" fill="#ffd400"></rect></svg>
-<h2 id="t-work" class="tb-title">Program Manager - Work Experience</h2>
+<div class="tb-left">{{win.work.icon}}<h2 id="t-work" class="tb-title">Program Manager - Work Experience</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.work.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.work.maxLabel}}" title="{{win.work.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.work.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
 <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>O</u>ptions</span><span><u>W</u>indow</span><span><u>H</u>elp</span></div>
+<div class="dwbody">
 <div style="background: #808080; border: 2px solid; border-color: #404040 #fff #fff #404040; padding: 12px; display: flex; flex-direction: column; gap: 14px">
 
 <!-- child: Junior Web Developer -->
@@ -334,6 +442,9 @@ Projects
 </div>
 <div class="sunken" style="height: 16px; padding: 2px; margin-top: 10px" aria-hidden="true"><div class="flowfill"></div></div>
 </div>
+<sc-if value="{{playTickets}}" hint-placeholder-val="{{false}}">
+<div><button type="button" class="btn" style="font-weight: 700" onClick="{{playTickets}}">Play: ship a ticket</button></div>
+</sc-if>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
 <li>Resolved ~50 tickets, bug fixes and feature changes, each one owned end to end.</li>
 <li>Switched between codebases daily inside a 15-person support team.</li>
@@ -378,23 +489,21 @@ Projects
 </section>
 
 </div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-
-</div>
-
-<!-- RIGHT COLUMN -->
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-
-<!-- ABOUT -->
-<section id="about" class="win" aria-labelledby="t-about">
+<section id="about" class="win dw {{win.about.cls}}" tabindex="-1" aria-labelledby="t-about">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#fff"></rect><rect x="3" y="1" width="10" height="2" fill="#6fd3ff"></rect><rect x="5" y="5" width="6" height="1" fill="#000"></rect><rect x="5" y="7" width="6" height="1" fill="#000"></rect><rect x="5" y="9" width="4" height="1" fill="#000"></rect></svg>
-<h2 id="t-about" class="tb-title">About_Me.txt - Notepad</h2>
+<div class="tb-left">{{win.about.icon}}<h2 id="t-about" class="tb-title">About_Me.txt - Notepad</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.about.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.about.maxLabel}}" title="{{win.about.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.about.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
 <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
+<div class="dwbody">
 <div class="sunken mono" style="padding: 10px 12px; white-space: pre-wrap; line-height: 1.55">&gt; whoami
 <b>Andrejs Kocins</b>
 
@@ -410,16 +519,20 @@ Copenhagen, DK
 English · Latvian · Russian · French
 
 &gt; <span class="blink">_</span></div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="win" aria-labelledby="t-skills">
+<section id="skills" class="win dw {{win.skills.cls}}" tabindex="-1" aria-labelledby="t-skills">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="#404040"></rect><rect x="5" y="5" width="6" height="6" fill="#39ff14"></rect><rect x="1" y="5" width="2" height="1" fill="#c0c0c0"></rect><rect x="1" y="9" width="2" height="1" fill="#c0c0c0"></rect><rect x="13" y="5" width="2" height="1" fill="#c0c0c0"></rect><rect x="13" y="9" width="2" height="1" fill="#c0c0c0"></rect></svg>
-<h2 id="t-skills" class="tb-title">Device Manager - Skills</h2>
+<div class="tb-left">{{win.skills.icon}}<h2 id="t-skills" class="tb-title">Device Manager - Skills</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.skills.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.skills.maxLabel}}" title="{{win.skills.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.skills.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
+<div class="dwbody">
 <div class="winbody">
 <div class="sunken" style="padding: 8px 10px">
 <div style="font-weight: 700; padding-bottom: 4px">ANDREJS-PC</div>
@@ -444,16 +557,20 @@ English · Latvian · Russian · French
 </sc-for>
 </div>
 </div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<!-- EDUCATION -->
-<section id="edu" class="win" aria-labelledby="t-edu">
+<section id="edu" class="win dw {{win.edu.cls}}" tabindex="-1" aria-labelledby="t-edu">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="14" height="7" fill="#c0c0c0"></rect><rect x="1" y="11" width="14" height="1" fill="#404040"></rect><rect x="11" y="8" width="2" height="1" fill="#39ff14"></rect></svg>
-<h2 id="t-edu" class="tb-title">My Computer - Education</h2>
+<div class="tb-left">{{win.edu.icon}}<h2 id="t-edu" class="tb-title">My Computer - Education</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.edu.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.edu.maxLabel}}" title="{{win.edu.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.edu.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
+<div class="dwbody">
 <div class="winbody" style="display: flex; flex-direction: column; gap: 12px">
 <fieldset>
 <legend><b>(C:)</b> Technical University of Denmark</legend>
@@ -465,6 +582,7 @@ English · Latvian · Russian · French
 <div class="sunken" style="flex: 1; height: 18px; overflow: hidden; padding: 2px" role="img" aria-label="Degree progress: year {{degYear}} of 3"><div class="degbar" style="width: {{degPct}}%"></div></div>
 </div>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>Algae and mussel bioreactor (ESP32 + live web dashboard)</li>
 <li>Solar-powered buoy (Arduino + solar data analysis)</li>
 <li>ESP32 web server for browser device control</li>
 <li>FSMD simulator in Python</li>
@@ -473,31 +591,42 @@ English · Latvian · Russian · French
 </div>
 </fieldset>
 <fieldset>
-<legend><b>(D:)</b> Riga State Gymnasium No. 1</legend>
+<legend><b>(D:)</b> HKUST, Hong Kong</legend>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px">Sep 2026 – Dec 2026</div>
+<div>Exchange semester.</div>
+</div>
+</fieldset>
+<fieldset>
+<legend><b>(E:)</b> Riga State Gymnasium No. 1</legend>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 12px">Sep 2021 – Jun 2024</div>
 <div>Programming major: object-oriented programming in <b>C#</b>. Where the OOP habit started.</div>
 </div>
 </fieldset>
 <fieldset>
-<legend><b>(E:)</b> CS50’s Web Programming</legend>
+<legend><b>(F:)</b> CS50’s Web Programming</legend>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 12px">Sep 2025 – Dec 2025</div>
 <div>Python, Django, JavaScript, HTML, CSS. Three full-stack apps, all in <a href="#projects">Projects</a>.</div>
 </div>
 </fieldset>
 </div>
-<div class="statusbar"><span class="thin" style="flex: 1">3 drive(s)</span></div>
+</div>
+<div class="statusbar"><span class="thin" style="flex: 1">4 drive(s)</span></div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<!-- INTERESTS -->
-<section id="fun" class="win" aria-labelledby="t-fun">
+<section id="fun" class="win dw {{win.fun.cls}}" tabindex="-1" aria-labelledby="t-fun">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#fff"></rect><rect x="4" y="4" width="3" height="3" fill="#ff4fb8"></rect><rect x="9" y="4" width="3" height="3" fill="#00b7c2"></rect><rect x="4" y="9" width="8" height="2" fill="#000080"></rect></svg>
-<h2 id="t-fun" class="tb-title">Interests.ini</h2>
+<div class="tb-left">{{win.fun.icon}}<h2 id="t-fun" class="tb-title">Interests.ini</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.fun.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.fun.maxLabel}}" title="{{win.fun.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.fun.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
+<div class="dwbody">
 <div class="winbody">
 <div class="sunken mono" style="padding: 10px 12px; white-space: pre-wrap; line-height: 1.55"><span style="color: #000080">[hobbies]</span>
 sport=Badminton
@@ -508,19 +637,20 @@ think=Mathematics, Physics
 loves=OOP, embedded, basic NLP
 hardware=ESP32, Arduino</div>
 </div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-</div>
-</div>
-
-<!-- CONTACT / GUESTBOOK (full width, below both columns) -->
-<section id="contact" class="win" aria-labelledby="t-contact">
+<section id="contact" class="win dw {{win.contact.cls}}" tabindex="-1" aria-labelledby="t-contact">
 <div class="titlebar">
-<div class="tb-left">
-<svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="14" height="9" fill="#fff"></rect><rect x="1" y="4" width="14" height="1" fill="#404040"></rect><rect x="4" y="6" width="8" height="1" fill="#404040"></rect></svg>
-<h2 id="t-contact" class="tb-title">Guestbook &amp; Contact</h2>
+<div class="tb-left">{{win.contact.icon}}<h2 id="t-contact" class="tb-title">{{win.contact.title}}</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{win.contact.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{win.contact.maxLabel}}" title="{{win.contact.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{win.contact.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
 </div>
 </div>
+<div class="dwbody">
 <div class="winbody" style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center">
@@ -537,6 +667,7 @@ hardware=ESP32, Arduino</div>
 <p style="margin: 0; text-align: center; font-size: 12px; color: #303030">(the counter is broken; it’s always you)</p>
 </div>
 </div>
+<sc-if value="{{gbForm}}" hint-placeholder-val="{{false}}">
 <fieldset style="flex: 1 1 340px; min-width: 0">
 <legend>Sign my guestbook!</legend>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -550,26 +681,66 @@ hardware=ESP32, Arduino</div>
 </div>
 </div>
 </fieldset>
+</sc-if>
+<sc-if value="{{openGuestbook}}" hint-placeholder-val="{{true}}">
+<fieldset style="flex: 1 1 200px; min-width: 0">
+<legend>Guestbook</legend>
+<button type="button" class="btn" style="font-weight: 700" onClick="{{openGuestbook}}">Sign my guestbook!</button>
+</fieldset>
+</sc-if>
 </div>
+</div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
 </section>
 
-<p style="margin: 0; text-align: center; color: #fff; font-size: 12px">© 2026 Andrejs Kocins · Hand-crafted pixels · Best viewed in any browser</p>
+<!-- APP WINDOWS: the shell mounts each app into its empty .appbody -->
+<sc-for list="{{appWins}}" as="w" hint-placeholder-count="0">
+<section id="{{w.id}}" class="win dw {{w.cls}}" tabindex="-1" aria-labelledby="{{w.tid}}">
+<div class="titlebar">
+<div class="tb-left">{{w.icon}}<h2 id="{{w.tid}}" class="tb-title">{{w.title}}</h2></div>
+<div class="tbtns">
+<button type="button" class="tbb" data-act="min" aria-label="{{w.minLabel}}" title="Minimise"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="9" width="6" height="2" fill="#000"></rect></svg></button>
+<button type="button" class="tbb" data-act="max" aria-label="{{w.maxLabel}}" title="{{w.maxTitle}}"><svg class="g-max" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h10v10h-10zM2 3v7h8v-7z" fill="#000" fill-rule="evenodd"></path></svg><svg class="g-res" width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 1h7v6h-3v4h-7v-7h3zM5 3v1h3v2h2v-3zM2 6v4h5v-4z" fill="#000" fill-rule="evenodd"></path></svg></button>
+<button type="button" class="tbb tbx" data-act="close" aria-label="{{w.closeLabel}}" title="Close"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v2h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1z" fill="#000"></path></svg></button>
+</div>
+</div>
+<div class="dwbody appbody" id="{{w.bid}}"></div>
+<div class="rz" aria-hidden="true"><i data-rz="n"></i><i data-rz="s"></i><i data-rz="w"></i><i data-rz="e"></i><i data-rz="nw"></i><i data-rz="ne"></i><i data-rz="sw"></i><i data-rz="se"></i></div>
+</section>
+</sc-for>
 
 </main>
 
 <!-- TASKBAR -->
-<div style="position: sticky; bottom: 0; z-index: 10; background: #c0c0c0; border-top: 2px solid #fff; box-shadow: 0 -1px 0 #dfdfdf; padding: 4px 6px; display: flex; align-items: center; gap: 6px">
+<div class="taskbar">
 <div class="startwrap" style="position: relative; flex: none">
 <button class="task {{startCls}}" aria-expanded="{{startOpen}}" aria-haspopup="menu" onClick="{{toggleStart}}" style="font-weight: 700; max-width: none">
 <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="#e33"></rect><rect x="9" y="1" width="6" height="6" fill="#3b3"></rect><rect x="1" y="9" width="6" height="6" fill="#36f"></rect><rect x="9" y="9" width="6" height="6" fill="#fc0"></rect></svg>
 Start
 </button>
 <sc-if value="{{startOpen}}" hint-placeholder-val="{{false}}">
-<div class="win smenu" role="menu" aria-label="Start" style="position: absolute; bottom: calc(100% + 6px); left: 0; width: 240px; min-height: 140px; display: flex; padding: 3px">
+<div class="win smenu" role="menu" aria-label="Start">
 <div style="width: 30px; flex: none; background: linear-gradient(0deg, var(--title), #808080); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px">
 <span style="writing-mode: vertical-rl; transform: rotate(180deg); color: #fff; font-weight: 900; font-size: 17px; letter-spacing: 1px">Andrejs<span style="font-weight: 400">95</span></span>
 </div>
 <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 2px 0">
+<div class="smrow smprog">
+<button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="{{progOpen}}" onClick="{{toggleProg}}">
+<svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="6" height="2" fill="#a07800"></rect><rect x="1" y="4" width="14" height="10" fill="#ffd84a"></rect><rect x="1" y="13" width="14" height="1" fill="#404040"></rect><rect x="4" y="6" width="8" height="6" fill="#fff"></rect><rect x="4" y="6" width="8" height="2" fill="#000080"></rect></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><span><u>P</u>rograms</span><span class="smhint">All windows and apps</span></span><span class="smarrow" aria-hidden="true">▶</span>
+</button>
+<sc-if value="{{progOpen}}" hint-placeholder-val="{{false}}">
+<div class="win flyout progs" role="menu" aria-label="Programs">
+<sc-for list="{{progGroups}}" as="g" hint-placeholder-count="3">
+<div role="group" aria-label="{{g.name}}"><div class="proghead" aria-hidden="true">{{g.name}}</div>
+<sc-for list="{{g.items}}" as="p" hint-placeholder-count="5">
+<button type="button" role="menuitem" onClick="{{p.go}}">{{p.icon}}<span>{{p.short}}</span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
 <a role="menuitem" href="https://github.com/andrejskocins/portfolio" target="_blank" rel="noopener" onClick="{{closeStart}}">
 <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="12" height="14" fill="#fff"></rect><rect x="2" y="1" width="12" height="14" fill="none" stroke="#404040" stroke-width="1"></rect><rect x="5" y="6" width="1" height="1" fill="#000080"></rect><rect x="4" y="7" width="1" height="1" fill="#000080"></rect><rect x="5" y="8" width="1" height="1" fill="#000080"></rect><rect x="10" y="6" width="1" height="1" fill="#000080"></rect><rect x="11" y="7" width="1" height="1" fill="#000080"></rect><rect x="10" y="8" width="1" height="1" fill="#000080"></rect><rect x="7" y="9" width="1" height="1" fill="#d10000"></rect><rect x="8" y="7" width="1" height="2" fill="#d10000"></rect><rect x="9" y="5" width="1" height="2" fill="#d10000"></rect></svg>
 <span style="display: flex; flex-direction: column; line-height: 1.25"><span><u>V</u>iew source</span><span class="smhint">This site’s code on GitHub</span></span>
@@ -587,6 +758,12 @@ Start
 </div>
 </sc-if>
 </div>
+<sc-if value="{{hasSound}}" hint-placeholder-val="{{false}}">
+<button type="button" role="menuitemcheckbox" aria-checked="{{soundOn}}" onClick="{{toggleSound}}">
+<svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="6" width="3" height="4" fill="#404040"></rect><rect x="5" y="5" width="1" height="6" fill="#808080"></rect><rect x="6" y="4" width="1" height="8" fill="#808080"></rect><rect x="7" y="3" width="1" height="10" fill="#404040"></rect><rect x="10" y="6" width="1" height="4" fill="#000080"></rect><rect x="12" y="4" width="1" height="8" fill="#000080"></rect></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><span>S<u>o</u>und</span><span class="smhint">{{soundText}}</span></span>
+</button>
+</sc-if>
 <button role="menuitem" onClick="{{copyEmail}}">
 <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="14" height="9" fill="#fff"></rect><rect x="1" y="4" width="14" height="1" fill="#404040"></rect><rect x="1" y="12" width="14" height="1" fill="#404040"></rect><rect x="3" y="6" width="2" height="1" fill="#404040"></rect><rect x="5" y="7" width="2" height="1" fill="#404040"></rect><rect x="7" y="8" width="2" height="1" fill="#404040"></rect><rect x="9" y="7" width="2" height="1" fill="#404040"></rect><rect x="11" y="6" width="2" height="1" fill="#404040"></rect></svg>
 <span style="display: flex; flex-direction: column; line-height: 1.25"><span><u>C</u>opy e-mail address</span><span class="smhint">kocins.andrejs@gmail.com</span></span>
@@ -607,7 +784,7 @@ Start
 <div style="width: 2px; align-self: stretch; border-left: 1px solid #808080; border-right: 1px solid #fff"></div>
 <nav aria-label="Windows" class="taskstrip" style="flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto">
 <sc-for list="{{taskWins}}" as="t" hint-placeholder-count="9">
-<a class="task tw {{t.cls}}" href="{{t.href}}" aria-current="{{t.current}}" onClick="{{t.go}}" title="{{t.title}}">{{t.short}}</a>
+<button type="button" class="task tw {{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.go}}" title="{{t.title}}">{{t.icon}}<span>{{t.short}}</span></button>
 </sc-for>
 </nav>
 <div class="thin pix" style="flex: none; font-size: 20px; padding: 2px 10px; min-height: 32px; display: flex; align-items: center">{{clock}}</div>
@@ -616,12 +793,12 @@ Start
 <!-- MESSAGE BOX -->
 <sc-if value="{{dialogOpen}}" hint-placeholder-val="{{false}}">
 <div class="win msgbox" role="alertdialog" aria-modal="false" aria-labelledby="dlg-title" aria-describedby="dlg-text">
-<div class="titlebar"><div class="tb-left"><h2 id="dlg-title" class="tb-title">E-mail address</h2></div></div>
+<div class="titlebar"><div class="tb-left"><h2 id="dlg-title" class="tb-title">{{dialogTitle}}</h2></div></div>
 <div class="winbody" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; gap: 12px; align-items: flex-start">
 <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="10" height="14" fill="#fff"></rect><rect x="4" y="1" width="8" height="1" fill="#000080"></rect><rect x="7" y="4" width="2" height="2" fill="#000080"></rect><rect x="7" y="7" width="2" height="6" fill="#000080"></rect><rect x="3" y="1" width="10" height="14" fill="none" stroke="#404040" stroke-width="1"></rect></svg>
 <div id="dlg-text" style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="margin: 0">{{dialogText}}</p>
+<p style="margin: 0; white-space: pre-line; overflow-wrap: anywhere">{{dialogText}}</p>
 <sc-if value="{{dialogFail}}" hint-placeholder-val="{{false}}">
 <input class="sunken" readonly value="kocins.andrejs@gmail.com" aria-label="E-mail address" style="padding: 6px; font: 14px Tahoma, Verdana, sans-serif">
 </sc-if>
@@ -643,46 +820,197 @@ Start
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"deskColor":{"editor":"color","default":"#008080","options":["#008080","#3a6ea5","#5b3f8c","#2e5a3a"]},"titleColor":{"editor":"color","default":"#000080","options":["#000080","#800000","#004d40","#4b0082"]},"$preview":{"width":1280,"height":3200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"deskColor":{"editor":"color","default":"#008080","options":["#008080","#3a6ea5","#5b3f8c","#2e5a3a"]},"titleColor":{"editor":"color","default":"#000080","options":["#000080","#800000","#004d40","#4b0082"]},"$preview":{"width":1280,"height":800}}'>
+// Project entries. Optional: url (repo link), demo (app that runs it).
+const PROJECTS = {
+  deloitte: { file: 'Consultant_Match.java', color: '#ffd84a', name: 'Consultant Matching', where: 'Deloitte Denmark', when: 'Mar 2026 – May 2026',
+    tags: ['Java', 'NLP', 'Database design', 'APIs', 'AI'],
+    blurb: 'A system for Deloitte Denmark that reads incoming client requests and finds the consultants who fit them best.',
+    points: ['Uses NLP to understand what each client request is asking for.', 'Ranking algorithms score consultants against the request.', 'Produces explainable shortlists, so the resource manager can see why each person was suggested.', 'Designed to save the resource manager around 10 hours a week.'], demo: { app: 'matcher' } },
+  auction: { file: 'Auction_Site.py', color: '#ff9a3c', name: 'eBay-style marketplace', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
+    tags: ['Python', 'Django', 'HTML', 'CSS'],
+    blurb: 'An online auction marketplace where users list items and bid on each other’s listings.',
+    points: ['Bidding on listings.', 'Personal watchlists to keep track of items.', 'Full-stack: Django back end with database models, server-rendered pages.'], url: 'https://github.com/andrejskocins/cs50-project2-commerce', demo: { app: 'gallery', args: { project: 'auction' } } },
+  mail: { file: 'Mail_Client.js', color: '#6fd3ff', name: 'Gmail-style email client', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
+    tags: ['JavaScript', 'Python', 'Django', 'HTML', 'CSS'],
+    blurb: 'A single-page email client in the style of Gmail.',
+    points: ['Asynchronous sending: mail goes out without reloading the page.', 'JavaScript front end talking to a Django API.'], url: 'https://github.com/andrejskocins/cs50-project3-mail', demo: { app: 'gallery', args: { project: 'mail' } } },
+  social: { file: 'Social_Network.py', color: '#ff7fd0', name: 'Twitter-style social network', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
+    tags: ['Python', 'Django', 'JavaScript'],
+    blurb: 'A small social network in the style of Twitter.',
+    points: ['Follow other users.', 'Like posts.', 'Django back end with JavaScript on the front end.'], url: 'https://github.com/andrejskocins/cs50-project4-network', demo: { app: 'gallery', args: { project: 'social' } } },
+  bioreactor: { file: 'Bioreactor_DB4.py', color: '#7fd1b9', name: 'Algae and mussel bioreactor', where: 'Technical University of Denmark', when: 'Design Build 4 · Jun 2026',
+    tags: ['ESP32', 'MicroPython', 'Flask', 'MQTT', 'Control systems'],
+    blurb: 'Two connected tanks where algae and mussels live together. The algae feed the mussels and take up what the mussels excrete.',
+    points: ['Group project: an ESP32 doses algae automatically from an optical density reading.', 'A PID controller cools the mussel tank to its set point.', 'A live web dashboard shows the readings and switches the pumps.'], url: 'https://github.com/andrejskocins/db4-bioreactor', demo: { app: 'bioreactor' } },
+  buoy: { file: 'Solar_Buoy.ino', color: '#9fe29f', name: 'Solar-powered buoy', where: 'Technical University of Denmark', when: 'DTU coursework',
+    tags: ['Arduino', 'Embedded', 'Data analysis'],
+    blurb: 'Designed an energy-efficient buoy that runs on solar power.',
+    points: ['Analysed solar data to size the energy budget.', 'Arduino-based electronics.', 'Designed for energy efficiency end to end.'], demo: { app: 'buoy' } },
+  esp32: { file: 'ESP32_Server.cpp', color: '#c0a0ff', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework',
+    tags: ['ESP32', 'C++', 'Embedded', 'Web'],
+    blurb: 'A web server running on an ESP32 microcontroller.',
+    points: ['Control the device straight from a browser.', 'Bridges embedded hardware and the web.'], demo: { app: 'esp32' } },
+  fsmd: { file: 'FSMD_Sim.py', color: '#e0e0e0', name: 'FSMD simulator', where: 'Technical University of Denmark', when: 'DTU coursework',
+    tags: ['Python', 'XML'],
+    blurb: 'A simulator for FSMDs (finite state machines with datapath), the model behind a lot of digital hardware design.',
+    points: ['Written in Python.', 'Machines are described in XML configuration files.'], demo: { app: 'fsmd' } },
+  game1: { file: '[GAME_1].exe', color: '#ff4fb8', name: '[YOUR GAME TITLE]', where: '[ENGINE / TOOLS]', when: '[YEAR]',
+    tags: ['[ENGINE]', '[LANGUAGE]', '[GENRE]'],
+    blurb: '[One or two lines about the game: what it is, what makes it fun, what you learned building it.]',
+    points: ['[Key feature or mechanic]', '[Something technical you solved]', '[Link to play it, or to the repo]'] },
+  game2: { file: '[GAME_2].exe', color: '#00b7c2', name: '[YOUR GAME TITLE]', where: '[ENGINE / TOOLS]', when: '[YEAR]',
+    tags: ['[ENGINE]', '[LANGUAGE]', '[GENRE]'],
+    blurb: '[One or two lines about the game.]',
+    points: ['[Key feature or mechanic]', '[Link to play it, or to the repo]'] }
+};
+const FOLDERS = [
+  { id: 'deloitte', name: 'Consultant_Matching', label: 'Consultant Matching', color: '#ffd84a', sub: 'Deloitte Denmark · Mar – May 2026',
+    intro: 'My biggest project so far: a real system built for Deloitte Denmark to match client requests with the right consultants.', files: ['deloitte'] },
+  { id: 'cs50', name: 'Harvard_CS50', label: 'Harvard CS50 Web', color: '#ff9a3c', sub: 'CS50’s Web Programming · Sep – Dec 2025',
+    intro: 'Harvard’s CS50 Web Programming with Python and JavaScript. Three full-stack apps, each modelled on a site everyone knows. Code is on GitHub.', files: ['auction', 'mail', 'social'] },
+  { id: 'dtu', name: 'University', label: 'University projects', color: '#9fe29f', sub: 'Technical University of Denmark · 2024 – now',
+    intro: 'Coursework from my Cyber Systems degree at DTU, where software meets hardware.', files: ['bioreactor', 'buoy', 'esp32', 'fsmd'] },
+  { id: 'games', name: 'Games', label: 'Games', color: '#ff4fb8', sub: 'Side quests',
+    intro: 'Video-game development is one of my favourite hobbies. [Add a sentence about the kind of games you make.]', files: ['game1', 'game2'],
+    // Hidden until the game entries above are filled in. Set to true to show the folder.
+    ready: false }
+].filter((f) => f.ready !== false);
+const GROUPS = [
+  { id: 'lang', name: 'Programming languages', color: '#000080', items: ['Python', 'C++', 'C#', 'Java', 'JavaScript', 'PHP'] },
+  { id: 'fw', name: 'Frameworks', color: '#d10000', items: ['Magento', 'Django', 'Laravel', 'Svelte'] },
+  { id: 'tools', name: 'Tools', color: '#007a00', items: ['Git', 'Docker', 'Jira', 'REST APIs', 'Claude/MCP'] },
+  { id: 'hw', name: 'Hardware', color: '#b36b00', items: ['ESP32', 'Arduino'] },
+  { id: 'concepts', name: 'Concepts', color: '#5b3f8c', items: ['OOP', 'Embedded Systems', 'Basic NLP'] },
+  { id: 'spoken', name: 'Spoken languages', color: '#008080', items: ['English', 'Latvian', 'Russian', 'French'] }
+];
+// Desktop colour schemes for Start > Settings. The visitor's pick is kept in their browser.
+const THEMES = [
+  { id: 'classic', name: 'Classic teal', desk: '#008080', title: '#000080' },
+  { id: 'slate', name: 'Slate blue', desk: '#3a6ea5', title: '#000080' },
+  { id: 'plum', name: 'Plum', desk: '#5b3f8c', title: '#4b0082' },
+  { id: 'forest', name: 'Forest', desk: '#2e5a3a', title: '#004d40' }
+];
+// Title bar and desktop icons of the content windows (16x16 pixel art).
+const ICONS = {
+  title: '<rect x="1" y="1" width="6" height="6" fill="#e33"/><rect x="9" y="1" width="6" height="6" fill="#3b3"/><rect x="1" y="9" width="6" height="6" fill="#36f"/><rect x="9" y="9" width="6" height="6" fill="#fc0"/>',
+  welcome: '<rect x="1" y="2" width="14" height="9" fill="#c0c0c0"/><rect x="2" y="3" width="12" height="7" fill="#008080"/><rect x="5" y="11" width="6" height="3" fill="#808080"/>',
+  projects: '<rect x="1" y="3" width="6" height="2" fill="#e8b400"/><rect x="1" y="4" width="14" height="10" fill="#ffd84a"/>',
+  work: '<rect x="5" y="2" width="6" height="3" fill="#8a5a2b"/><rect x="1" y="5" width="14" height="9" fill="#b9792f"/><rect x="1" y="8" width="14" height="1" fill="#6b4420"/><rect x="7" y="7" width="2" height="3" fill="#ffd400"/>',
+  about: '<rect x="3" y="1" width="10" height="14" fill="#fff"/><rect x="3" y="1" width="10" height="2" fill="#6fd3ff"/><rect x="5" y="5" width="6" height="1" fill="#000"/><rect x="5" y="7" width="6" height="1" fill="#000"/><rect x="5" y="9" width="4" height="1" fill="#000"/>',
+  skills: '<rect x="3" y="3" width="10" height="10" fill="#404040"/><rect x="5" y="5" width="6" height="6" fill="#39ff14"/><rect x="1" y="5" width="2" height="1" fill="#c0c0c0"/><rect x="1" y="9" width="2" height="1" fill="#c0c0c0"/><rect x="13" y="5" width="2" height="1" fill="#c0c0c0"/><rect x="13" y="9" width="2" height="1" fill="#c0c0c0"/>',
+  edu: '<rect x="1" y="5" width="14" height="7" fill="#c0c0c0"/><rect x="1" y="11" width="14" height="1" fill="#404040"/><rect x="11" y="8" width="2" height="1" fill="#39ff14"/>',
+  fun: '<rect x="2" y="2" width="12" height="12" fill="#fff"/><rect x="4" y="4" width="3" height="3" fill="#ff4fb8"/><rect x="9" y="4" width="3" height="3" fill="#00b7c2"/><rect x="4" y="9" width="8" height="2" fill="#000080"/>',
+  contact: '<rect x="1" y="4" width="14" height="9" fill="#fff"/><rect x="1" y="4" width="14" height="1" fill="#404040"/><rect x="4" y="6" width="8" height="1" fill="#404040"/>'
+};
+// Content windows. h: 0 means "as tall as the content" (limited to the screen).
+const CONTENT = [
+  { id: 'title', title: 'Andrejs_Kocins_Portfolio.exe', short: 'Portfolio', minW: 480, minH: 420 },
+  { id: 'welcome', title: 'Welcome.exe', short: 'Welcome', w: 520, h: 0 },
+  { id: 'projects', title: 'Exploring - C:\\Andrejs\\Projects', short: 'Projects', w: 800, h: 600, minW: 320 },
+  { id: 'work', title: 'Program Manager - Work Experience', short: 'Work', w: 820, h: 640, minW: 320 },
+  { id: 'about', title: 'About_Me.txt - Notepad', short: 'About', w: 400, h: 0 },
+  { id: 'skills', title: 'Device Manager - Skills', short: 'Skills', w: 380, h: 0 },
+  { id: 'edu', title: 'My Computer - Education', short: 'Education', w: 480, h: 0 },
+  { id: 'fun', title: 'Interests.ini', short: 'Interests', w: 380, h: 0 },
+  { id: 'contact', title: 'Guestbook & Contact', short: 'Contact', w: 640, h: 0 }
+];
+// Order of the desktop icons and the Programs menu. Apps not listed here are added to the last group.
+const GROUP_ORDER = [
+  { name: 'My work', ids: ['title', 'projects', 'work', 'matcher', 'bioreactor', 'gallery', 'buoy', 'esp32', 'fsmd'] },
+  { name: 'About me', ids: ['welcome', 'about', 'skills', 'edu', 'fun', 'contact', 'guestbook'] },
+  { name: 'Extras and games', ids: ['terminal', 'tickets', 'mines'] }
+];
+// Windows that live inside another window.
+const CHILD_OF = { job: 'work', other: 'work' };
+const EMAIL = 'kocins.andrejs@gmail.com';
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const isPhone = () => window.innerWidth < 700;
+const isReduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+const byId = (id) => document.getElementById(id);
+const shown = (el) => !!(el && el.isConnected && el.getClientRects().length);
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     let theme = null;
     try { theme = localStorage.getItem('akTheme'); } catch (e) {}
-    this.state = { theme, themeOpen: false, dialog: null, shutdown: false, stepPlay: false, active: 'title', folder: 'deloitte', sel: 'deloitte', start: false, now: new Date(), gbName: '', gbMsg: '', closedGroups: { concepts: true, spoken: true }, boot: 'typing', typed: 0, pct: 0 };
+    this.state = { theme, themeOpen: false, progOpen: false, dialog: null, shutdown: false, stepPlay: false, folder: 'deloitte', sel: 'deloitte', start: false, now: new Date(), gbName: '', gbMsg: '', closedGroups: { concepts: true, spoken: true }, boot: 'typing', typed: 0, pct: 0,
+      phone: isPhone(), wins: {}, foc: null, icon: null, sky: false, broken: {} };
     this.CMD = 'run portfolio_final_v2_FINAL.exe';
+    this.registerApps();
+    this.sys = this.makeSys();
+    this.resetWindows();
   }
-  componentDidMount() {
-    this.timer = setInterval(() => this.setState({ now: new Date() }), 20000);
-    // Track which window is "active" (most visible) for the taskbar.
-    this.onScroll = () => {
-      if (this.scrollRaf) return;
-      this.scrollRaf = requestAnimationFrame(() => { this.scrollRaf = 0; this.updateActive(); });
-    };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    window.addEventListener('resize', this.onScroll);
-    // Close the Start menu on Escape or a click outside it.
-    this.onDocKey = (e) => {
-      if (e.key === 'Escape') {
-        if (this.state.dialog) this.closeDialog();
-        else if (this.state.themeOpen) this.setState({ themeOpen: false });
-        else if (this.state.start) this.setState({ start: false });
-        return;
+
+  /* ---------- Apps and the sys API they get ---------- */
+  registerApps() {
+    const reg = (window.AK && window.AK.apps) || {};
+    this.apps = {};
+    Object.keys(reg).forEach((id) => {
+      const a = reg[id];
+      if (a && typeof a.mount === 'function' && !CONTENT.some((c) => c.id === id)) {
+        this.apps[id] = { id, app: a, title: a.title || id, short: a.short || a.title || id, icon: a.icon || '', w: a.width || 640, h: a.height || 480 };
       }
-      // Start menu access keys (the underlined letters).
-      if (!this.state.start || e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toLowerCase();
-      const act = {
-        v: () => { window.open('https://github.com/andrejskocins/portfolio', '_blank', 'noopener'); this.setState({ start: false }); },
-        s: () => this.setState({ themeOpen: !this.state.themeOpen }),
-        c: () => this.copyEmail(),
-        r: () => this.restart(),
-        u: () => this.shutDown()
-      }[k];
-      if (act) { e.preventDefault(); act(); }
+    });
+    this.defs = {};
+    CONTENT.forEach((c) => { this.defs[c.id] = { ...c, icon: ICONS[c.id] }; });
+    if (this.apps.guestbook) this.defs.contact.title = 'Contact';
+    Object.assign(this.defs, this.apps);
+    const listed = [].concat(...GROUP_ORDER.map((g) => g.ids));
+    const rest = Object.keys(this.apps).filter((id) => !listed.includes(id));
+    this.groups = GROUP_ORDER.map((g, i) => ({ name: g.name, ids: g.ids.concat(i === GROUP_ORDER.length - 1 ? rest : []).filter((id) => this.defs[id]) }));
+    this.order = [].concat(...this.groups.map((g) => g.ids));
+  }
+  hasApp(id) { return !!this.apps[id] && !this.state.broken[id]; }
+  makeSys() {
+    return {
+      open: (id, args) => this.open(id, args),
+      close: (id) => this.close(id),
+      windows: () => this.order.filter((id) => !this.state.broken[id]).map((id) => {
+        const w = this.win(id);
+        return { id, title: this.defs[id].title, short: this.defs[id].short, open: !!w.open, focused: this.state.foc === id, minimised: !!(w.open && w.min) };
+      }),
+      themes: () => THEMES.map((t) => ({ id: t.id, name: t.name })),
+      theme: () => (THEMES.find((t) => t.id === this.state.theme) || THEMES[0]).id,
+      setTheme: (id) => { if (THEMES.some((t) => t.id === id)) this.setTheme(id); },
+      url: (href) => { window.open(href, '_blank', 'noopener'); },
+      message: (title, text) => this.message(String(title), String(text)),
+      play: (name) => this.play(name),
+      reduced: isReduced,
+      phone: isPhone,
+      restart: () => this.restart(),
+      shutDown: () => this.shutDown(),
+      data: () => {
+        const projects = {};
+        FOLDERS.forEach((f) => f.files.forEach((id) => { projects[id] = PROJECTS[id]; }));
+        return JSON.parse(JSON.stringify({ projects, folders: FOLDERS, skills: GROUPS }));
+      }
     };
+  }
+  sound() { return window.AK && window.AK.sound; }
+  play(name) { try { const s = this.sound(); if (s) s.play(name); } catch (e) {} }
+
+  /* ---------- Lifecycle ---------- */
+  componentDidMount() {
+    window.AK = window.AK || {};
+    window.AK.sys = this.sys;
+    this.timer = setInterval(() => this.setState({ now: new Date() }), 20000);
+    this.onDocKey = (e) => this.handleKey(e);
     this.onDocDown = (e) => {
-      if (this.state.start && !(e.target.closest && e.target.closest('.startwrap'))) this.setState({ start: false });
+      this.byKeyboard = false;
+      this.pointer = e.pointerType;
+      if (this.state.start && !(e.target.closest && e.target.closest('.startwrap'))) this.closeStart();
+    };
+    // In-page links (#projects, #work, ...) open windows instead of scrolling.
+    this.onDocClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!this.known(id)) return;
+      e.preventDefault();
+      if (!this.state.phone) history.replaceState(history.state, '', '#' + id);
+      this.open(id);
     };
     // A vertical mouse wheel over the taskbar scrolls its buttons sideways (it has no visible scrollbar).
     this.onStripWheel = (e) => {
@@ -691,16 +1019,57 @@ class Component extends DCLogic {
       e.preventDefault();
       strip.scrollLeft += e.deltaY;
     };
-    window.addEventListener('keydown', this.onDocKey);
-    document.addEventListener('pointerdown', this.onDocDown);
+    this.onHash = () => {
+      const st = history.state;
+      if (this.state.phone && st && typeof st.akDepth === 'number') return; // our own entry, see handlePop
+      const id = location.hash.slice(1);
+      if (this.desk && this.known(id)) this.open(id);
+    };
+    this.onPop = (e) => this.handlePop(e.state);
+    this.onResize = () => this.handleResize();
+    this.onSound = () => this.setState({}); // sound was switched somewhere else, e.g. the right-click menu
+    // A click inside an app's iframe never reaches this page; focus moving into it does.
+    this.onBlur = () => setTimeout(() => {
+      const f = document.activeElement, w = f && f.tagName === 'IFRAME' && f.closest('.dw');
+      if (!w || !this.desk) return;
+      if (this.state.start) this.closeStart();
+      this.focusWin(w.id);
+    }, 0);
+    // Capture: the shell decides about Escape first; the sky skips it if already handled.
+    window.addEventListener('keydown', this.onDocKey, true);
+    document.addEventListener('pointerdown', this.onDocDown, true);
+    document.addEventListener('click', this.onDocClick);
     document.addEventListener('wheel', this.onStripWheel, { passive: false });
-    let reduce = false;
-    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    window.addEventListener('hashchange', this.onHash);
+    window.addEventListener('popstate', this.onPop);
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('ak-sound', this.onSound);
+    window.addEventListener('blur', this.onBlur);
     let seen = false;
     try { seen = sessionStorage.getItem('akBooted') === '1'; } catch (e) {}
-    if (reduce || seen) { this.finishBoot(); return; }
+    if (isReduced() || seen) { this.finishBoot(); return; }
     this.startBoot(false);
   }
+  componentDidUpdate() { this.sync(); }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    clearInterval(this.bootT);
+    clearTimeout(this.bootTo);
+    clearTimeout(this.histT);
+    if (this.onBootKey) window.removeEventListener('keydown', this.onBootKey);
+    window.removeEventListener('keydown', this.onDocKey, true);
+    document.removeEventListener('pointerdown', this.onDocDown, true);
+    document.removeEventListener('click', this.onDocClick);
+    document.removeEventListener('wheel', this.onStripWheel);
+    window.removeEventListener('hashchange', this.onHash);
+    window.removeEventListener('popstate', this.onPop);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('ak-sound', this.onSound);
+    window.removeEventListener('blur', this.onBlur);
+    this.stopDesktop();
+  }
+
+  /* ---------- Boot, restart, shut down ---------- */
   // Runs the DOS intro. With reduced motion (only reachable via Restart) the
   // screen appears complete and waits for a key or click instead of animating.
   startBoot(reduce) {
@@ -708,57 +1077,13 @@ class Component extends DCLogic {
     if (!this.onBootKey) {
       this.onBootKey = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        e.preventDefault(); // don't let Space/arrows also scroll the page that appears
+        e.preventDefault(); // don't let the key also act on the desktop that appears
         this.finishBoot();
       };
       window.addEventListener('keydown', this.onBootKey);
     }
     if (reduce) { this.setState({ boot: 'loading', typed: this.CMD.length, pct: 100 }); return; }
     this.bootTo = setTimeout(() => this.typeCmd(), 500);
-  }
-  copyEmail() {
-    const addr = 'kocins.andrejs@gmail.com';
-    this.lastFocus = document.activeElement;
-    const show = (ok) => this.setState({ start: false, themeOpen: false, dialog: ok ? 'copied' : 'copyfail' }, () => {
-      const b = document.getElementById('dlg-ok');
-      if (b) b.focus();
-    });
-    try { navigator.clipboard.writeText(addr).then(() => show(true), () => show(false)); } catch (e) { show(false); }
-  }
-  closeDialog() {
-    this.setState({ dialog: null }, () => {
-      const start = document.querySelector('.startwrap .task');
-      if (start) start.focus();
-    });
-  }
-  shutDown() {
-    clearInterval(this.bootT);
-    this.setState({ start: false, themeOpen: false, dialog: null, shutdown: true }, () => {
-      const b = document.getElementById('shut-on');
-      if (b) b.focus();
-    });
-  }
-  setTheme(id) {
-    try { localStorage.setItem('akTheme', id); } catch (e) {}
-    this.setState({ theme: id });
-  }
-  restart() {
-    clearInterval(this.bootT);
-    clearTimeout(this.bootTo);
-    if (this.stepObs) { this.stepObs.disconnect(); this.stepObs = null; }
-    let reduce = false;
-    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    this.setState({ start: false, themeOpen: false, dialog: null, shutdown: false, boot: 'typing', typed: 0, pct: 0, stepPlay: false, active: 'title' }, () => {
-      window.scrollTo(0, 0);
-      this.startBoot(reduce);
-    });
-  }
-  finishBoot() {
-    clearInterval(this.bootT);
-    clearTimeout(this.bootTo);
-    if (this.onBootKey) { window.removeEventListener('keydown', this.onBootKey); this.onBootKey = null; }
-    try { sessionStorage.setItem('akBooted', '1'); } catch (e) {}
-    if (this.state.boot !== 'done') this.setState({ boot: 'done' }, () => { this.updateActive(); this.watchStepper(); });
   }
   typeCmd() {
     let i = 0;
@@ -783,10 +1108,553 @@ class Component extends DCLogic {
       }
     }, 40);
   }
-  // Play the Magebit workflow animation once, the first time it scrolls into view.
+  finishBoot() {
+    clearInterval(this.bootT);
+    clearTimeout(this.bootTo);
+    if (this.onBootKey) { window.removeEventListener('keydown', this.onBootKey); this.onBootKey = null; }
+    try { sessionStorage.setItem('akBooted', '1'); } catch (e) {}
+    if (this.state.boot === 'done') return;
+    const phone = isPhone();
+    this.resetWindows();
+    this.setState({ boot: 'done', phone, ...this.firstWindows(phone) }, () => this.startDesktop());
+  }
+  restart() {
+    clearInterval(this.bootT);
+    clearTimeout(this.bootTo);
+    this.stopDesktop();
+    this.setState({ start: false, themeOpen: false, progOpen: false, dialog: null, shutdown: false, boot: 'typing', typed: 0, pct: 0, stepPlay: false, sky: false }, () => this.startBoot(isReduced()));
+  }
+  shutDown() {
+    clearInterval(this.bootT);
+    this.stopDesktop();
+    this.setState({ start: false, themeOpen: false, progOpen: false, dialog: null, shutdown: true, sky: false }, () => {
+      const b = byId('shut-on');
+      if (b) b.focus();
+    });
+  }
+  resetWindows() {
+    this.geo = {};      // id -> {x, y, w, h, auto}; auto = still where the shell put it
+    this.inst = {};     // id -> {handle, ro, vis} for mounted apps
+    this.args = {};     // id -> args for the next mount
+    this.opener = {};   // id -> element that had focus when the window opened
+    this.z = 3;
+    this.seq = 3;
+    this.casc = 0;
+  }
+  firstWindows(phone) {
+    const wins = { title: { open: true, z: 1, seq: 1 } };
+    if (!phone) {
+      wins.projects = { open: true, z: 2, seq: 3 };
+      wins.welcome = { open: true, z: 3, seq: 2 };
+    }
+    return { wins, foc: phone ? null : 'welcome', icon: null };
+  }
+  startDesktop() {
+    const desk = this.desk = byId('desktop');
+    if (!desk) return;
+    desk.addEventListener('pointerdown', this.onDeskDown = (e) => this.handleDeskDown(e));
+    desk.addEventListener('click', this.onDeskClick = (e) => this.handleDeskClick(e));
+    desk.addEventListener('dblclick', this.onDeskDbl = (e) => this.handleDeskDbl(e));
+    desk.addEventListener('focusin', this.onDeskFocus = (e) => {
+      if (!this.byKeyboard) return; // pointer use is handled on pointerdown
+      const w = e.target.closest('.dw');
+      if (w && w !== e.target && this.state.foc !== w.id) this.focusWin(w.id);
+    });
+    if (!this.state.phone) this.arrange(true);
+    this.sync();
+    const layer = byId('sky');
+    if (layer && window.AK.sky) {
+      try { this.sky = window.AK.sky.mount(layer, this.sys); this.setState({ sky: true }); } catch (e) { console.error(e); layer.textContent = ''; }
+    }
+    if (window.AK.extras) {
+      try { this.extras = window.AK.extras.init({ desktop: desk, sys: this.sys }); } catch (e) { console.error(e); }
+    }
+    this.play('boot');
+    const id = location.hash.slice(1);
+    if (this.known(id)) this.open(id);
+    else this.histSync();
+  }
+  stopDesktop() {
+    Object.keys(this.inst).forEach((id) => this.unmountApp(id));
+    [this.sky, this.extras].forEach((m) => { try { if (m && m.destroy) m.destroy(); } catch (e) { console.error(e); } });
+    this.sky = this.extras = null;
+    if (this.stepObs) { this.stepObs.disconnect(); this.stepObs = null; }
+    if (this.endDrag) this.endDrag();
+    if (this.desk) {
+      this.desk.removeEventListener('pointerdown', this.onDeskDown);
+      this.desk.removeEventListener('click', this.onDeskClick);
+      this.desk.removeEventListener('dblclick', this.onDeskDbl);
+      this.desk.removeEventListener('focusin', this.onDeskFocus);
+      this.desk = null;
+    }
+  }
+
+  /* ---------- Window manager ----------
+     React state holds what is open, minimised, maximised and focused. Positions live in
+     this.geo and are written straight to the elements, so dragging never re-renders. */
+  win(id) { return this.state.wins[id] || {}; }
+  known(id) { const t = Object.hasOwn(CHILD_OF, id) ? CHILD_OF[id] : id; return Object.hasOwn(this.defs, t) && !this.state.broken[t]; }
+  // Visible windows, bottom to top. On phones the hero is the home screen, not a window.
+  stack(wins = this.state.wins) {
+    return Object.keys(wins).filter((id) => wins[id].open && !wins[id].min && !(this.state.phone && id === 'title')).sort((a, b) => wins[a].z - wins[b].z);
+  }
+  setWin(id, patch, more, cb) {
+    this.setState({ wins: { ...this.state.wins, [id]: { ...this.win(id), ...patch } }, ...more }, cb);
+  }
+  open(target, args) {
+    if (!this.desk || !this.known(target)) return;
+    const id = CHILD_OF[target] || target;
+    if (id === 'title' && this.state.phone) { this.goHome(); return; }
+    const w = this.win(id);
+    if (!w.open) {
+      const a = document.activeElement;
+      this.opener[id] = a && a !== document.body && !a.closest('.startwrap') ? a : null;
+    }
+    const mounted = this.inst[id];
+    if (args && !mounted) this.args[id] = args;
+    if (!w.open || w.min) this.play('open');
+    this.setWin(id, { open: true, min: false, max: !!w.max, z: ++this.z, seq: w.open ? w.seq : ++this.seq }, { foc: id, start: false, themeOpen: false, progOpen: false }, () => {
+      if (mounted && args) this.passArgs(id, args);
+      this.enter(id);
+      if (target !== id && byId(target)) byId(target).scrollIntoView({ block: 'start' });
+      if (id === 'work') this.watchStepper();
+    });
+  }
+  // Moves keyboard focus into a window.
+  enter(id) {
+    this.revealTask();
+    const el = byId(id);
+    if (!shown(el)) return;
+    if (!el.contains(document.activeElement)) el.focus({ preventScroll: true });
+    const m = this.inst[id];
+    if (m && m.handle.focus && !this.state.phone) { try { m.handle.focus(); } catch (e) { console.error(e); } }
+  }
+  focusWin(id, cb) {
+    const w = this.win(id);
+    if (!w.open) return;
+    if (this.state.foc === id && !w.min && this.stack().pop() === id) { if (cb) cb(); return; }
+    this.setWin(id, { min: false, z: ++this.z }, { foc: id }, () => { this.revealTask(); if (cb) cb(); });
+  }
+  close(id) {
+    const w = this.win(id);
+    if (!this.desk || !w.open || (id === 'title' && this.state.phone)) return;
+    this.play('close');
+    const el = byId(id), hadFocus = !el || el.contains(document.activeElement) || document.activeElement === document.body;
+    const wins = { ...this.state.wins, [id]: { open: false } };
+    const foc = this.state.foc === id || !this.state.foc ? this.stack(wins).pop() || null : this.state.foc;
+    this.setState({ wins, foc, ...(id === 'work' ? { stepPlay: false } : null) }, () => {
+      delete this.geo[id];
+      if (id === 'work' && this.stepObs) { this.stepObs.disconnect(); this.stepObs = null; }
+      if (hadFocus) this.leave(id);
+    });
+  }
+  minimise(id) {
+    const w = this.win(id);
+    if (!w.open || w.min) return;
+    this.play('click');
+    const wins = { ...this.state.wins, [id]: { ...w, min: true } };
+    const el = byId(id), hadFocus = el && el.contains(document.activeElement);
+    this.setState({ wins, foc: this.stack(wins).pop() || null }, () => { if (hadFocus) this.leave(id); });
+  }
+  toggleMax(id) {
+    if (this.state.phone) return;
+    this.play('click');
+    this.setWin(id, { max: !this.win(id).max, z: ++this.z }, { foc: id });
+  }
+  goHome() {
+    const wins = { ...this.state.wins };
+    Object.keys(wins).forEach((id) => { if (id !== 'title' && wins[id].open) wins[id] = { ...wins[id], min: true }; });
+    this.setState({ wins, foc: null, start: false, progOpen: false, themeOpen: false }, () => { if (this.desk) this.desk.scrollTop = 0; });
+  }
+  // After a window goes away: back to what opened it, else the next window, else its icon.
+  leave(id) {
+    const from = this.opener[id];
+    const home = from && from.closest('.dw');
+    if (shown(from) && (!home || home.id === this.state.foc)) { from.focus({ preventScroll: true }); return; }
+    const next = this.state.foc && byId(this.state.foc);
+    if (shown(next)) { next.focus({ preventScroll: true }); return; }
+    const icon = document.querySelector('.dicon[data-icon="' + id + '"]') || document.querySelector('.startwrap .task');
+    if (icon) icon.focus({ preventScroll: true });
+  }
+
+  // Applies geometry and stacking, mounts and unmounts apps. Runs after every render.
+  sync() {
+    if (!this.desk) return;
+    const phone = this.state.phone, top = this.stack().pop();
+    Object.keys(this.defs).forEach((id) => {
+      const w = this.win(id), el = byId(id);
+      if (!el) return;
+      const on = !!w.open && !w.min, s = el.style;
+      if (phone) {
+        s.left = s.top = s.width = s.height = '';
+        s.zIndex = on && id !== 'title' ? w.z : '';
+      } else if (on) {
+        if (!this.geo[id]) this.place(id, el);
+        this.paint(id, el);
+        s.zIndex = w.z;
+      }
+      if (!this.apps[id]) return;
+      if (w.open && !this.inst[id]) this.mountApp(id);
+      else if (!w.open && this.inst[id]) this.unmountApp(id);
+      const m = this.inst[id], vis = on && (!phone || id === top);
+      if (m && m.vis !== vis) {
+        const first = m.vis === undefined;
+        m.vis = vis;
+        if (m.handle.visible && !(first && vis)) { try { m.handle.visible(vis); } catch (e) { console.error(e); } }
+      }
+    });
+    this.histSync();
+  }
+  paint(id, el) {
+    const s = el.style, g = this.geo[id];
+    if (this.win(id).max) { s.left = s.top = '0px'; s.width = s.height = '100%'; return; }
+    s.left = g.x + 'px'; s.top = g.y + 'px'; s.width = g.w + 'px'; s.height = g.h + 'px';
+  }
+  iconsEdge() {
+    const d = this.desk.getBoundingClientRect();
+    let r = 0;
+    this.desk.querySelectorAll('.dicon').forEach((b) => { r = Math.max(r, b.getBoundingClientRect().right - d.left); });
+    return Math.round(r);
+  }
+  // Outer height a window needs for its content at the given width.
+  natural(el, w) {
+    el.style.width = w + 'px';
+    el.style.height = 'auto';
+    return Math.ceil(el.offsetHeight);
+  }
+  // First position of a window: cascaded, starting right of the icons.
+  place(id, el) {
+    if (id === 'title') { this.geo.title = this.heroGeo(); return; }
+    const W = this.desk.clientWidth, H = this.desk.clientHeight, d = this.defs[id];
+    const w = Math.min(d.w, W - 8), h = Math.min(d.h || this.natural(el, w), H - 8);
+    const n = this.casc++ % 7;
+    this.geo[id] = { w, h, x: clamp(this.iconsEdge() + 32 + n * 30, 4, Math.max(4, W - w - 4)), y: clamp(16 + n * 30, 4, Math.max(4, H - h - 4)) };
+  }
+  heroGeo() {
+    const W = this.desk.clientWidth, H = this.desk.clientHeight;
+    const x = W < 900 ? 8 : this.iconsEdge() + 8;
+    return { x, y: 8, w: W - x - 8, h: H - 16, auto: true };
+  }
+  // The hero fills the desktop beside the icons; Projects and Welcome go over its empty right
+  // side, below the Big Dipper. If that space is too small they start minimised instead.
+  arrange(first) {
+    const W = this.desk.clientWidth, H = this.desk.clientHeight, g = this.geo;
+    if (!g.title || g.title.auto) g.title = this.heroGeo();
+    const t = g.title, idle = (id) => !g[id] || g[id].auto;
+    if (!idle('projects') || !idle('welcome')) return;
+    const x = Math.round(t.x + t.w * 0.6) + 12, w = W - x - 20;
+    const y = Math.round(76 + clamp(t.w * 0.03, 20, 36) + clamp(t.w * 0.24, 150, 320) * 0.375), h = H - y - 32;
+    const el = byId('welcome');
+    if (w < 380 || h < 400) {
+      const wins = { ...this.state.wins }, foc = this.state.foc;
+      ['projects', 'welcome'].forEach((id) => {
+        if (first || (g[id] && wins[id].open)) wins[id] = { ...wins[id], min: true };
+        delete g[id];
+      });
+      this.setState({ wins, foc: foc === 'projects' || foc === 'welcome' ? 'title' : foc });
+      return;
+    }
+    if (!shown(el)) return;
+    const wh = this.natural(el, w);
+    if (h - wh - 8 >= 320) {
+      g.projects = { x, y, w, h: h - wh - 8, auto: true };
+      g.welcome = { x, y: y + h - wh, w, h: wh, auto: true };
+    } else {
+      const ww = w - 28, wh2 = Math.min(this.natural(el, ww), h - 84);
+      g.projects = { x, y, w: w - 12, h: h - 36, auto: true };
+      g.welcome = { x: x + 28, y: y + h - wh2, w: ww, h: wh2, auto: true };
+    }
+  }
+  handleResize() {
+    const phone = isPhone();
+    if (phone !== this.state.phone) {
+      const foc = this.state.foc;
+      this.setState({ phone, foc: phone && foc === 'title' ? null : foc });
+    }
+    if (!this.desk || phone) return;
+    if (this.endDrag) this.endDrag();
+    const W = this.desk.clientWidth, H = this.desk.clientHeight;
+    this.arrange(false);
+    Object.keys(this.geo).forEach((id) => {
+      const g = this.geo[id];
+      if (g.auto && id === 'title') return;
+      g.w = Math.min(g.w, W - 8); g.h = Math.min(g.h, H - 8);
+      g.x = clamp(g.x, 4, Math.max(4, W - g.w - 4)); g.y = clamp(g.y, 4, Math.max(4, H - g.h - 4));
+    });
+    this.sync();
+  }
+
+  /* ---------- Pointer and keyboard on the desktop ---------- */
+  handleDeskDown(e) {
+    const el = e.target.closest('.dw');
+    if (!el) {
+      if (e.target === this.desk && !this.state.phone) this.setState({ icon: null, foc: null });
+      return;
+    }
+    const id = el.id, bar = e.target.closest('.titlebar'), ownBar = bar && bar.parentElement === el;
+    const rz = e.target.dataset && e.target.dataset.rz;
+    if (e.target.closest('[data-act]')) return;
+    // The hero is the backdrop: using its sky or buttons does not lift it over the other windows.
+    if (id !== 'title' || ownBar || rz) this.focusWin(id);
+    if (this.state.phone || e.button !== 0 || this.win(id).max) return;
+    if (rz) this.drag(e, id, el, rz);
+    else if (ownBar) this.drag(e, id, el, '');
+  }
+  drag(e, id, el, dir) {
+    if (this.endDrag) this.endDrag();
+    const g = this.geo[id], d = this.defs[id], s = { ...g }, x0 = e.clientX, y0 = e.clientY, pid = e.pointerId, grip = e.target;
+    const W = this.desk.clientWidth, H = this.desk.clientHeight, minW = Math.min(d.minW || 260, s.w), minH = Math.min(d.minH || 140, s.h);
+    let moved = false;
+    const move = (ev) => {
+      if (ev.pointerId !== pid) return;
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!moved) {
+        if (Math.abs(dx) + Math.abs(dy) < 3) return;
+        moved = true;
+        g.auto = false;
+        this.desk.classList.add('dragging');
+      }
+      if (!dir) {
+        // Always leave part of the title bar on screen to grab.
+        g.x = clamp(s.x + dx, 200 - s.w, W - 80);
+        g.y = clamp(s.y + dy, 0, H - 34);
+      } else {
+        if (dir.includes('e')) g.w = clamp(s.w + dx, minW, Math.max(minW, W - s.x));
+        if (dir.includes('s')) g.h = clamp(s.h + dy, minH, Math.max(minH, H - s.y));
+        if (dir.includes('w')) { g.x = clamp(s.x + dx, Math.min(0, s.x), s.x + s.w - minW); g.w = s.x + s.w - g.x; }
+        if (dir.includes('n')) { g.y = clamp(s.y + dy, 0, s.y + s.h - minH); g.h = s.y + s.h - g.y; }
+      }
+      this.paint(id, el);
+    };
+    const end = (ev) => {
+      if (ev && ev.pointerId !== pid) return;
+      grip.removeEventListener('pointermove', move);
+      grip.removeEventListener('pointerup', end);
+      grip.removeEventListener('pointercancel', end);
+      try { grip.releasePointerCapture(pid); } catch (err) {}
+      if (this.desk) this.desk.classList.remove('dragging');
+      this.endDrag = null;
+    };
+    try { grip.setPointerCapture(pid); } catch (err) {}
+    grip.addEventListener('pointermove', move);
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+    this.endDrag = () => end();
+  }
+  handleDeskClick(e) {
+    const act = e.target.closest('[data-act]');
+    if (act) {
+      const id = act.closest('.dw').id;
+      if (act.dataset.act === 'close') this.close(id);
+      else if (act.dataset.act === 'min') this.minimise(id);
+      else this.toggleMax(id);
+      return;
+    }
+    const icon = e.target.closest('.dicon');
+    if (!icon) return;
+    const id = icon.dataset.icon;
+    // Mouse: a click selects, a double-click opens. Touch, pen and keyboard open straight away.
+    const mouse = !this.byKeyboard && e.detail > 0 && (e.pointerType || this.pointer) === 'mouse';
+    this.setState({ icon: id });
+    if (!mouse || this.state.phone) this.open(id);
+  }
+  handleDeskDbl(e) {
+    const icon = e.target.closest('.dicon');
+    if (icon) { if (!this.state.phone) this.open(icon.dataset.icon); return; }
+    const bar = e.target.closest('.titlebar');
+    if (bar && !e.target.closest('[data-act]') && bar.parentElement.classList.contains('dw')) this.toggleMax(bar.parentElement.id);
+  }
+  handleKey(e) {
+    this.byKeyboard = true;
+    // Escape closes the message box or the menus, never a window.
+    if (e.key === 'Escape') {
+      if (!this.state.dialog && !this.state.start) return;
+      e.preventDefault();
+      if (this.state.dialog) this.closeDialog();
+      else if (this.state.themeOpen || this.state.progOpen) {
+        const row = document.querySelector('.smenu [aria-haspopup][aria-expanded="true"]');
+        this.setState({ themeOpen: false, progOpen: false });
+        if (row) row.focus();
+      } else {
+        this.closeStart();
+        const b = document.querySelector('.startwrap .task');
+        if (b) b.focus();
+      }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^Arrow/.test(e.key) && this.arrowKey(e)) { e.preventDefault(); return; }
+    // Start menu access keys (the underlined letters).
+    if (!this.state.start) return;
+    const act = {
+      p: () => this.toggleProg(),
+      v: () => { window.open('https://github.com/andrejskocins/portfolio', '_blank', 'noopener'); this.closeStart(); },
+      s: () => this.toggleTheme(),
+      o: () => { if (this.sound()) this.toggleSound(); },
+      c: () => this.copyEmail(),
+      r: () => this.restart(),
+      u: () => this.shutDown()
+    }[e.key.toLowerCase()];
+    // Stop here: the boot screen that Restart brings up must not take the same key as "skip".
+    if (act) { e.preventDefault(); e.stopImmediatePropagation(); act(); }
+  }
+  // Arrow keys move between desktop icons (by position) and between Start menu items.
+  arrowKey(e) {
+    const a = document.activeElement, k = e.key.slice(5);
+    const wrap = this.state.start && a && a.closest('.startwrap');
+    if (wrap) {
+      const fly = a.closest('.flyout'), menu = fly || wrap.querySelector('.smenu');
+      if (k === 'Left' && fly) {
+        const row = a.closest('.smrow').querySelector('button');
+        this.setState({ themeOpen: false, progOpen: false });
+        row.focus();
+        return true;
+      }
+      if (k === 'Right' && a.getAttribute('aria-haspopup') === 'menu' && a.closest('.smenu')) {
+        if (a.getAttribute('aria-expanded') !== 'true') a.click();
+        setTimeout(() => { const f = document.querySelector('.flyout [role^=menuitem]'); if (f) f.focus(); }, 0);
+        return true;
+      }
+      if (k !== 'Up' && k !== 'Down') return false;
+      const items = [...menu.querySelectorAll('[role^=menuitem]')].filter((x) => shown(x) && (fly || !x.closest('.flyout')));
+      const i = items.indexOf(a), n = items.length;
+      if (n) items[i < 0 ? (k === 'Down' ? 0 : n - 1) : (i + (k === 'Down' ? 1 : -1) + n) % n].focus();
+      return true;
+    }
+    if (!a || !a.classList.contains('dicon')) return false;
+    const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let best = null, dist = Infinity;
+    document.querySelectorAll('.dicon').forEach((b) => {
+      const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - cx, dy = q.top + q.height / 2 - cy;
+      const ahead = { Up: -dy, Down: dy, Left: -dx, Right: dx }[k], side = Math.abs(k === 'Up' || k === 'Down' ? dx : dy);
+      if (b === a || ahead < 10 || side > ahead) return;
+      const m = ahead + side * 2;
+      if (m < dist) { dist = m; best = b; }
+    });
+    if (best) { best.focus(); this.setState({ icon: best.dataset.icon }); }
+    return true;
+  }
+
+  /* ---------- Apps ---------- */
+  mountApp(id) {
+    const box = byId('body-' + id);
+    if (!box) return;
+    const args = this.args[id];
+    delete this.args[id];
+    try {
+      const handle = this.apps[id].app.mount(box, this.sys, args || {}) || {};
+      const m = this.inst[id] = { handle };
+      if (handle.resize && 'ResizeObserver' in window) {
+        m.ro = new ResizeObserver(() => {
+          if (box.clientWidth && box.clientHeight) { try { handle.resize(box.clientWidth, box.clientHeight); } catch (e) { console.error(e); } }
+        });
+        m.ro.observe(box);
+      }
+    } catch (e) {
+      console.error(e);
+      box.textContent = '';
+      const wins = { ...this.state.wins, [id]: { open: false } };
+      this.setState({ broken: { ...this.state.broken, [id]: true }, wins, foc: this.stack(wins).pop() || null });
+      this.message(this.defs[id].title, 'This program could not start.', 'error');
+    }
+  }
+  unmountApp(id) {
+    const m = this.inst[id];
+    if (!m) return;
+    delete this.inst[id];
+    if (m.ro) m.ro.disconnect();
+    try { if (m.handle.destroy) m.handle.destroy(); } catch (e) { console.error(e); }
+    const box = byId('body-' + id);
+    if (box) box.textContent = '';
+  }
+  passArgs(id, args) {
+    const m = this.inst[id];
+    if (!m) return;
+    if (m.handle.args) { try { m.handle.args(args); } catch (e) { console.error(e); } return; }
+    this.unmountApp(id); // the app cannot take new args while running, so start it again
+    this.args[id] = args;
+    this.sync();
+  }
+
+  /* ---------- Browser Back on phones ----------
+     Each visible window owns one history entry, so Back closes the top window. */
+  histSync() {
+    if (!this.desk || !this.state.phone) return;
+    clearTimeout(this.histT);
+    this.histT = setTimeout(() => {
+      if (!this.desk || !this.state.phone || this.histWait) return;
+      const st = history.state, open = this.stack();
+      let d = st && typeof st.akDepth === 'number' ? st.akDepth : -1;
+      if (d < 0) { history.replaceState({ akDepth: 0 }, '', location.pathname + location.search); d = 0; }
+      if (open.length > d) {
+        for (let i = d; i < open.length; i++) history.pushState({ akDepth: i + 1, id: open[i] }, '', '#' + open[i]);
+      } else if (open.length < d) {
+        this.histWait = true;
+        history.go(open.length - d);
+        setTimeout(() => { if (this.histWait) { this.histWait = false; this.histSync(); } }, 500);
+      } else if (d > 0 && history.state.id !== open[d - 1]) {
+        history.replaceState({ akDepth: d, id: open[d - 1] }, '', '#' + open[d - 1]);
+      }
+    }, 0);
+  }
+  handlePop(st) {
+    if (this.histWait) { this.histWait = false; this.histSync(); return; }
+    if (!this.desk || !this.state.phone || !st || typeof st.akDepth !== 'number') return;
+    const open = this.stack();
+    if (st.akDepth < open.length) open.slice(st.akDepth).reverse().forEach((id) => this.close(id));
+    else if (st.akDepth > open.length && this.known(st.id)) this.open(st.id);
+  }
+
+  /* ---------- Menus and message box ---------- */
+  closeStart() { this.setState({ start: false, themeOpen: false, progOpen: false }); }
+  toggleStart() { this.play('click'); this.setState({ start: !this.state.start, themeOpen: false, progOpen: false }); }
+  toggleTheme() { this.setState({ themeOpen: !this.state.themeOpen, progOpen: false }); }
+  toggleProg() {
+    this.setState({ progOpen: !this.state.progOpen, themeOpen: false }, () => {
+      // On phones the list opens inside the menu, so start it at the top.
+      const row = this.state.phone && this.state.progOpen && document.querySelector('.smprog');
+      if (row) row.scrollIntoView({ block: 'start' });
+    });
+  }
+  toggleSound() {
+    try { const s = this.sound(); s.set(!s.on()); } catch (e) {}
+    this.setState({});
+  }
+  setTheme(id) {
+    try { localStorage.setItem('akTheme', id); } catch (e) {}
+    this.setState({ theme: id });
+  }
+  message(title, text, sound, copy) {
+    if (!this.state.dialog) this.lastFocus = document.activeElement;
+    this.play(sound || 'ding');
+    this.setState({ start: false, themeOpen: false, progOpen: false, dialog: { title, text, copy: !!copy } }, () => {
+      const b = byId('dlg-ok');
+      if (b) b.focus();
+    });
+  }
+  copyEmail() {
+    const show = (ok) => this.message('E-mail address', ok ? 'Copied ' + EMAIL + ' to the clipboard.' : 'Couldn’t copy automatically. Select the address below and copy it.', 'ding', !ok);
+    try { navigator.clipboard.writeText(EMAIL).then(() => show(true), () => show(false)); } catch (e) { show(false); }
+  }
+  closeDialog() {
+    this.setState({ dialog: null }, () => {
+      const back = shown(this.lastFocus) && this.lastFocus !== document.body ? this.lastFocus : document.querySelector('.startwrap .task');
+      if (back) back.focus();
+    });
+  }
+  // Keep the pressed taskbar button visible when the strip is scrolled sideways.
+  revealTask() {
+    const strip = document.querySelector('.taskstrip');
+    const btn = strip && strip.querySelector('.tw.on');
+    if (!btn || strip.scrollWidth <= strip.clientWidth) return;
+    const s = strip.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    if (b.left < s.left) strip.scrollLeft -= s.left - b.left + 8;
+    else if (b.right > s.right) strip.scrollLeft += b.right - s.right + 8;
+  }
+  // Play the Magebit workflow animation once per opening of Work, as soon as it is on screen.
   watchStepper() {
     if (this.stepObs || this.state.stepPlay) return;
-    const el = document.getElementById('stepper');
+    const el = byId('stepper');
     if (!el || !('IntersectionObserver' in window)) { this.setState({ stepPlay: true }); return; }
     this.stepObs = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
@@ -797,167 +1665,62 @@ class Component extends DCLogic {
     }, { threshold: 0.6 });
     this.stepObs.observe(el);
   }
-  // On narrow screens the project details sit far below the list, so bring them into view.
-  scrollOnPhone(id) {
-    if (window.innerWidth >= 700) return;
-    this.scrollToWin(id);
+  // In a narrow Projects window the details sit far below the list, so bring them into view.
+  revealInProjects(id) {
+    const el = byId(id), box = el && el.closest('.dwbody');
+    if (!box || box.clientWidth >= 640) return;
+    el.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
   }
-  updateActive() {
-    if (this.lockActive && Date.now() < this.lockActive) return;
-    const ids = ['title', 'welcome', 'projects', 'work', 'about', 'skills', 'edu', 'fun', 'contact'];
-    const bottom = window.innerHeight - 48; // above the taskbar
-    let best = null, bestArea = 0;
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const h = Math.min(r.bottom, bottom) - Math.max(r.top, 0);
-      const w = Math.min(r.right, window.innerWidth) - Math.max(r.left, 0);
-      const area = h > 0 && w > 0 ? h * w : 0;
-      if (area > bestArea) { bestArea = area; best = id; }
-    });
-    if (best && best !== this.state.active) this.setState({ active: best }, () => this.revealTask());
-  }
-  // Keep the pressed taskbar button visible when the strip is scrolled sideways.
-  revealTask() {
-    const strip = document.querySelector('.taskstrip');
-    const btn = strip && strip.querySelector('.tw.on');
-    if (!btn || strip.scrollWidth <= strip.clientWidth) return;
-    const l = btn.offsetLeft - strip.offsetLeft, r = l + btn.offsetWidth;
-    if (l < strip.scrollLeft) strip.scrollLeft = l - 8;
-    else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 8;
-  }
-  scrollToWin(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    let reduce = false;
-    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-  componentWillUnmount() {
-    clearInterval(this.timer);
-    clearInterval(this.bootT);
-    clearTimeout(this.bootTo);
-    if (this.onBootKey) window.removeEventListener('keydown', this.onBootKey);
-    window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.onScroll);
-    window.removeEventListener('keydown', this.onDocKey);
-    document.removeEventListener('pointerdown', this.onDocDown);
-    document.removeEventListener('wheel', this.onStripWheel);
-    cancelAnimationFrame(this.scrollRaf);
-    if (this.stepObs) this.stepObs.disconnect();
-  }
+
   renderVals() {
     const PHOTO = '';
-    const WINS = [
-      { id: 'title', title: 'Portfolio.exe (title page)', short: 'Portfolio' },
-      { id: 'welcome', title: 'Welcome.exe', short: 'Welcome' },
-      { id: 'projects', title: 'C:\\Projects', short: 'Projects' },
-      { id: 'work', title: 'Work Experience', short: 'Work' },
-      { id: 'job', title: '   Magebit.doc - WordPad', short: 'Web Dev', child: true },
-      { id: 'other', title: '   Other_Jobs.txt - Notepad', short: 'Other jobs', child: true },
-      { id: 'about', title: 'About_Me.txt', short: 'About' },
-      { id: 'skills', title: 'Device Manager - Skills', short: 'Skills' },
-      { id: 'edu', title: 'My Computer - Education', short: 'Education' },
-      { id: 'fun', title: 'Interests.ini', short: 'Interests' },
-      { id: 'contact', title: 'Guestbook & Contact', short: 'Guestbook' }
-    ];
-    const active = this.state.active;
-    const wins = WINS.map((x) => ({ ...x, href: '#' + x.id }));
-    // The taskbar is the site navigation: one button per top-level window,
-    // and the window you are reading shows as the pressed (active) button.
-    const taskWins = wins.filter((x) => !x.child).map((x) => {
-      const on = x.id === active;
+    const st = this.state, phone = st.phone;
+    const svg = (id, size) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 16 16', shapeRendering: 'crispEdges', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: this.defs[id].icon } });
+    const view = (id) => {
+      const d = this.defs[id], w = this.win(id), on = w.open && !w.min;
       return {
-        ...x,
-        cls: on ? 'on' : 'off',
-        current: on ? 'true' : 'false',
-        go: (e) => {
-          if (e && e.preventDefault) e.preventDefault();
-          this.lockActive = Date.now() + 900; // don't let the smooth scroll override the click
-          this.setState({ start: false, active: x.id }, () => { this.revealTask(); this.scrollToWin(x.id); });
-        }
+        id, bid: 'body-' + id, tid: 't-' + id, title: d.title, short: d.short, icon: svg(id, 16),
+        cls: (on ? '' : 'shut ') + (st.foc === id || (phone && id === 'title') ? 'act' : 'inact') + (w.max && !phone ? ' max' : ''),
+        minLabel: 'Minimise ' + d.short, maxLabel: (w.max ? 'Restore ' : 'Maximise ') + d.short, maxTitle: w.max ? 'Restore' : 'Maximise', closeLabel: 'Close ' + d.short
+      };
+    };
+    const win = {};
+    CONTENT.forEach((c) => { win[c.id] = view(c.id); });
+    const appWins = Object.keys(this.apps).map(view);
+    const usable = (id) => !st.broken[id] && !(phone && id === 'title');
+    const desktopIcons = this.order.filter(usable).map((id) => ({ id, title: this.defs[id].title, short: this.defs[id].short, icon: svg(id, 32), cls: st.icon === id ? 'sel' : '' }));
+    const progGroups = this.groups.map((g) => ({ name: g.name, items: g.ids.filter(usable).map((id) => ({ short: this.defs[id].short, icon: svg(id, 20), go: () => this.open(id) })) }));
+    // The taskbar has one button per open window; the focused window is the pressed one.
+    const taskWins = Object.keys(st.wins).filter((id) => st.wins[id].open && usable(id)).sort((a, b) => st.wins[a].seq - st.wins[b].seq).map((id) => {
+      const on = st.foc === id;
+      return {
+        title: this.defs[id].title, short: this.defs[id].short, icon: svg(id, 16), cls: on ? 'on' : 'off', pressed: on ? 'true' : 'false',
+        go: () => { if (this.state.foc === id) this.minimise(id); else { this.play('click'); this.focusWin(id, () => this.enter(id)); } }
       };
     });
 
-    const P = {
-      deloitte: { file: 'Consultant_Match.java', color: '#ffd84a', name: 'Consultant Matching', where: 'Deloitte Denmark', when: 'Mar 2026 – May 2026',
-        tags: ['Java', 'NLP', 'Database design', 'APIs', 'AI'],
-        blurb: 'A system for Deloitte Denmark that reads incoming client requests and finds the consultants who fit them best.',
-        points: ['Uses NLP to understand what each client request is asking for.', 'Ranking algorithms score consultants against the request.', 'Produces explainable shortlists, so the resource manager can see why each person was suggested.', 'Designed to save the resource manager around 10 hours a week.'], hasLink: false },
-      auction: { file: 'Auction_Site.py', color: '#ff9a3c', name: 'eBay-style marketplace', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
-        tags: ['Python', 'Django', 'HTML', 'CSS'],
-        blurb: 'An online auction marketplace where users list items and bid on each other’s listings.',
-        points: ['Bidding on listings.', 'Personal watchlists to keep track of items.', 'Full-stack: Django back end with database models, server-rendered pages.'], hasLink: true },
-      mail: { file: 'Mail_Client.js', color: '#6fd3ff', name: 'Gmail-style email client', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
-        tags: ['JavaScript', 'Python', 'Django', 'HTML', 'CSS'],
-        blurb: 'A single-page email client in the style of Gmail.',
-        points: ['Asynchronous sending: mail goes out without reloading the page.', 'JavaScript front end talking to a Django API.'], hasLink: true },
-      social: { file: 'Social_Network.py', color: '#ff7fd0', name: 'Twitter-style social network', where: 'Harvard CS50’s Web Programming', when: 'Sep 2025 – Dec 2025',
-        tags: ['Python', 'Django', 'JavaScript'],
-        blurb: 'A small social network in the style of Twitter.',
-        points: ['Follow other users.', 'Like posts.', 'Django back end with JavaScript on the front end.'], hasLink: true },
-      buoy: { file: 'Solar_Buoy.ino', color: '#9fe29f', name: 'Solar-powered buoy', where: 'Technical University of Denmark', when: 'DTU coursework',
-        tags: ['Arduino', 'Embedded', 'Data analysis'],
-        blurb: 'Designed an energy-efficient buoy that runs on solar power.',
-        points: ['Analysed solar data to size the energy budget.', 'Arduino-based electronics.', 'Designed for energy efficiency end to end.'], hasLink: false },
-      esp32: { file: 'ESP32_Server.cpp', color: '#c0a0ff', name: 'ESP32 web server', where: 'Technical University of Denmark', when: 'DTU coursework',
-        tags: ['ESP32', 'C++', 'Embedded', 'Web'],
-        blurb: 'A web server running on an ESP32 microcontroller.',
-        points: ['Control the device straight from a browser.', 'Bridges embedded hardware and the web.'], hasLink: false },
-      fsmd: { file: 'FSMD_Sim.py', color: '#e0e0e0', name: 'FSMD simulator', where: 'Technical University of Denmark', when: 'DTU coursework',
-        tags: ['Python', 'XML'],
-        blurb: 'A simulator for FSMDs (finite state machines with datapath), the model behind a lot of digital hardware design.',
-        points: ['Written in Python.', 'Machines are described in XML configuration files.'], hasLink: false },
-      game1: { file: '[GAME_1].exe', color: '#ff4fb8', name: '[YOUR GAME TITLE]', where: '[ENGINE / TOOLS]', when: '[YEAR]',
-        tags: ['[ENGINE]', '[LANGUAGE]', '[GENRE]'],
-        blurb: '[One or two lines about the game: what it is, what makes it fun, what you learned building it.]',
-        points: ['[Key feature or mechanic]', '[Something technical you solved]', '[Link to play it, or to the repo]'], hasLink: false },
-      game2: { file: '[GAME_2].exe', color: '#00b7c2', name: '[YOUR GAME TITLE]', where: '[ENGINE / TOOLS]', when: '[YEAR]',
-        tags: ['[ENGINE]', '[LANGUAGE]', '[GENRE]'],
-        blurb: '[One or two lines about the game.]',
-        points: ['[Key feature or mechanic]', '[Link to play it, or to the repo]'], hasLink: false }
-    };
-    const FOLDERS = [
-      { id: 'deloitte', name: 'Consultant_Matching', label: 'Consultant Matching', color: '#ffd84a', sub: 'Deloitte Denmark · Mar – May 2026',
-        intro: 'My biggest project so far: a real system built for Deloitte Denmark to match client requests with the right consultants.', files: ['deloitte'] },
-      { id: 'cs50', name: 'Harvard_CS50', label: 'Harvard CS50 Web', color: '#ff9a3c', sub: 'CS50’s Web Programming · Sep – Dec 2025',
-        intro: 'Harvard’s CS50 Web Programming with Python and JavaScript. Three full-stack apps, each modelled on a site everyone knows. Code is on GitHub.', files: ['auction', 'mail', 'social'] },
-      { id: 'dtu', name: 'University', label: 'University projects', color: '#9fe29f', sub: 'Technical University of Denmark · 2024 – now',
-        intro: 'Coursework from my Cyber Systems degree at DTU, where software meets hardware.', files: ['buoy', 'esp32', 'fsmd'] },
-      { id: 'games', name: 'Games', label: 'Games', color: '#ff4fb8', sub: 'Side quests',
-        intro: 'Video-game development is one of my favourite hobbies. [Add a sentence about the kind of games you make.]', files: ['game1', 'game2'],
-        // Hidden until the game entries above are filled in. Set to true to show the folder.
-        ready: false }
-    ].filter((f) => f.ready !== false);
-    const folder = FOLDERS.find((f) => f.id === this.state.folder) || FOLDERS[0];
-    const sel = folder.files.includes(this.state.sel) ? this.state.sel : folder.files[0];
+    const folder = FOLDERS.find((f) => f.id === st.folder) || FOLDERS[0];
+    const sel = folder.files.includes(st.sel) ? st.sel : folder.files[0];
     const folders = FOLDERS.map((f) => ({
       ...f,
       count: f.files.length,
       selected: f.id === folder.id,
       bg: f.id === folder.id ? 'var(--title)' : 'transparent',
       fg: f.id === folder.id ? '#ffffff' : '#000000',
-      pick: () => this.setState({ folder: f.id, sel: f.files[0] }, () => this.scrollOnPhone('proj-folder'))
+      pick: () => this.setState({ folder: f.id, sel: f.files[0] }, () => this.revealInProjects('proj-folder'))
     }));
     const files = folder.files.map((id) => ({
-      ...P[id],
+      ...PROJECTS[id],
       selected: id === sel,
       bg: id === sel ? 'var(--title)' : 'transparent',
       fg: id === sel ? '#ffffff' : '#000000',
-      pick: () => this.setState({ sel: id }, () => this.scrollOnPhone('proj-detail'))
+      pick: () => this.setState({ sel: id }, () => this.revealInProjects('proj-detail'))
     }));
-    const detail = P[sel];
+    const p = PROJECTS[sel];
+    const runDemo = p.demo && this.hasApp(p.demo.app) ? () => this.open(p.demo.app, p.demo.args) : null;
+    const detail = { ...p, url: p.url || null, runDemo, actions: !!(runDemo || p.url) };
 
-    const GROUPS = [
-      { id: 'lang', name: 'Programming languages', color: '#000080', items: ['Python', 'C++', 'C#', 'Java', 'JavaScript', 'PHP'] },
-      { id: 'fw', name: 'Frameworks', color: '#d10000', items: ['Magento', 'Django', 'Laravel', 'Svelte'] },
-      { id: 'tools', name: 'Tools', color: '#007a00', items: ['Git', 'Docker', 'Jira', 'REST APIs', 'Claude/MCP'] },
-      { id: 'hw', name: 'Hardware', color: '#b36b00', items: ['ESP32', 'Arduino'] },
-      { id: 'concepts', name: 'Concepts', color: '#5b3f8c', items: ['OOP', 'Embedded Systems', 'Basic NLP'] },
-      { id: 'spoken', name: 'Spoken languages', color: '#008080', items: ['English', 'Latvian', 'Russian', 'French'] }
-    ];
-    const cg = this.state.closedGroups;
+    const cg = st.closedGroups;
     const skillGroups = GROUPS.map((g) => ({
       ...g,
       open: !cg[g.id],
@@ -966,23 +1729,16 @@ class Component extends DCLogic {
       toggle: () => this.setState({ closedGroups: { ...this.state.closedGroups, [g.id]: !this.state.closedGroups[g.id] } })
     }));
 
-    const d = this.state.now;
+    const d = st.now;
     // BSc started Sep 2024 and runs three years (36 months).
     const degMonths = (d.getFullYear() - 2024) * 12 + d.getMonth() - 8;
     const degYear = Math.min(3, Math.max(1, Math.floor(degMonths / 12) + 1));
     const degPct = Math.round(Math.min(100, Math.max(4, (degMonths / 36) * 100)));
     const clock = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    const name = this.state.gbName.trim() || 'a visitor';
-    const mailHref = 'mailto:kocins.andrejs@gmail.com?subject=' + encodeURIComponent('Guestbook entry from ' + name) + '&body=' + encodeURIComponent(this.state.gbMsg);
+    const name = st.gbName.trim() || 'a visitor';
+    const mailHref = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Guestbook entry from ' + name) + '&body=' + encodeURIComponent(st.gbMsg);
 
-    // Desktop colour schemes for Start > Settings. The visitor's pick is kept in their browser.
-    const THEMES = [
-      { id: 'classic', name: 'Classic teal', desk: '#008080', title: '#000080' },
-      { id: 'slate', name: 'Slate blue', desk: '#3a6ea5', title: '#000080' },
-      { id: 'plum', name: 'Plum', desk: '#5b3f8c', title: '#4b0082' },
-      { id: 'forest', name: 'Forest', desk: '#2e5a3a', title: '#004d40' }
-    ];
-    const theme = THEMES.find((t) => t.id === this.state.theme) || null;
+    const theme = THEMES.find((t) => t.id === st.theme) || null;
     const curTheme = theme ? theme.id : 'classic';
     const themes = THEMES.map((t) => ({
       ...t,
@@ -990,42 +1746,59 @@ class Component extends DCLogic {
       mark: t.id === curTheme ? '●' : '',
       pick: () => this.setTheme(t.id)
     }));
-    const dialog = this.state.dialog;
+    const dialog = st.dialog;
+    const snd = this.sound();
+    let soundOn = false;
+    try { soundOn = !!(snd && snd.on()); } catch (e) {}
+    const guestbook = this.hasApp('guestbook');
 
     return {
       deskColor: theme ? theme.desk : (this.props.deskColor ?? '#008080'),
       titleColor: theme ? theme.title : (this.props.titleColor ?? '#000080'),
-      booting: this.state.boot !== 'done',
-      booted: this.state.boot === 'done',
-      loading: this.state.boot === 'loading',
-      showCursor: this.state.boot === 'typing',
-      typedText: this.CMD.slice(0, this.state.typed),
-      pct: this.state.pct,
+      booting: st.boot !== 'done',
+      booted: st.boot === 'done',
+      loading: st.boot === 'loading',
+      showCursor: st.boot === 'typing',
+      typedText: this.CMD.slice(0, st.typed),
+      pct: st.pct,
       skipBoot: () => this.finishBoot(),
+      deskCls: phone ? 'phone' : '',
+      skyCls: st.sky ? 'hassky' : '',
+      win, appWins, desktopIcons, progGroups, taskWins,
       // Path or URL to a 140×160 portrait (e.g. './photo.jpg'). Empty = the photo box is hidden.
       photoBg: PHOTO ? 'url("' + PHOTO + '")' : 'none',
       hasPhoto: !!PHOTO,
-      stepCls: this.state.stepPlay ? 'play' : '',
+      stepCls: st.stepPlay ? 'play' : '',
+      playTickets: this.hasApp('tickets') ? () => this.open('tickets') : null,
+      openGuestbook: guestbook ? () => this.open('guestbook') : null,
+      gbForm: !guestbook,
       degYear, degPct,
       onExchange: d < new Date(2027, 0, 1),
-      taskWins, folders, folder, files, fileCount: files.length, folderCount: FOLDERS.length, detail, skillGroups, clock, mailHref,
-      gbName: this.state.gbName,
-      gbMsg: this.state.gbMsg,
+      folders, folder, files, fileCount: files.length, folderCount: FOLDERS.length, detail, skillGroups, clock, mailHref,
+      gbName: st.gbName,
+      gbMsg: st.gbMsg,
       setName: (e) => this.setState({ gbName: e.target.value }),
       setMsg: (e) => this.setState({ gbMsg: e.target.value }),
-      startOpen: this.state.start,
-      startCls: this.state.start ? 'on' : 'off',
-      toggleStart: () => this.setState({ start: !this.state.start, themeOpen: false }),
-      closeStart: () => this.setState({ start: false, themeOpen: false }),
-      themeOpen: this.state.themeOpen,
-      toggleTheme: () => this.setState({ themeOpen: !this.state.themeOpen }),
+      startOpen: st.start,
+      startCls: st.start ? 'on' : 'off',
+      toggleStart: () => this.toggleStart(),
+      closeStart: () => this.closeStart(),
+      themeOpen: st.themeOpen,
+      toggleTheme: () => this.toggleTheme(),
+      progOpen: st.progOpen,
+      toggleProg: () => this.toggleProg(),
+      hasSound: !!snd,
+      soundOn: soundOn ? 'true' : 'false',
+      soundText: soundOn ? 'On' : 'Off',
+      toggleSound: () => this.toggleSound(),
       themes,
       copyEmail: () => this.copyEmail(),
       dialogOpen: !!dialog,
-      dialogFail: dialog === 'copyfail',
-      dialogText: dialog === 'copied' ? 'Copied kocins.andrejs@gmail.com to the clipboard.' : 'Couldn’t copy automatically. Select the address below and copy it.',
+      dialogTitle: dialog ? dialog.title : '',
+      dialogText: dialog ? dialog.text : '',
+      dialogFail: !!(dialog && dialog.copy),
       closeDialog: () => this.closeDialog(),
-      shutdown: this.state.shutdown,
+      shutdown: st.shutdown,
       shutDown: () => this.shutDown(),
       restart: () => this.restart()
     };
